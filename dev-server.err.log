@@ -1,0 +1,1034 @@
+[browser] Uncaught Error: Internal Next.js error: Router action dispatched before initialization.
+[browser] Uncaught Error: Internal Next.js error: Router action dispatched before initialization.
+[browser] Uncaught Error: Internal Next.js error: Router action dispatched before initialization.
+[browser] Uncaught Error: Internal Next.js error: Router action dispatched before initialization.
+[browser] Uncaught Error: Internal Next.js error: Router action dispatched before initialization.
+[browser] Uncaught Error: Internal Next.js error: Router action dispatched before initialization.
+[browser] Uncaught Error: Internal Next.js error: Router action dispatched before initialization.
+[browser] Uncaught Error: Internal Next.js error: Router action dispatched before initialization.
+[browser] Uncaught Error: Internal Next.js error: Router action dispatched before initialization.
+[browser] Uncaught Error: Internal Next.js error: Router action dispatched before initialization.
+[browser] Uncaught Error: Internal Next.js error: Router action dispatched before initialization.
+[browser] Uncaught Error: Internal Next.js error: Router action dispatched before initialization.
+[browser] Uncaught Error: Internal Next.js error: Router action dispatched before initialization.
+[browser] Uncaught Error: Internal Next.js error: Router action dispatched before initialization.
+[browser] Uncaught Error: Internal Next.js error: Router action dispatched before initialization.
+[browser] Uncaught Error: Internal Next.js error: Router action dispatched before initialization.
+[browser] Uncaught Error: Internal Next.js error: Router action dispatched before initialization.
+[browser] Uncaught Error: Internal Next.js error: Router action dispatched before initialization.
+[browser] Uncaught Error: ./app/memories/admin/AdminPanel.tsx:31:10
+the name `pendingPhotos` is defined multiple times
+  29 |   const [workingApprovalId, setWorkingApprovalId] = useState("");
+  30 |   const [selectedAlbumId, setSelectedAlbumId] = useState(initialAlbums[0]?.id || "");
+> 31 |   const [pendingPhotos, setPendingPhotos] = useState<PendingPhoto[]>([]);
+     |          ^^^^^^^^^^^^^
+  32 |   const [coverIndex, setCoverIndex] = useState(0);
+  33 |   const [creating, setCreating] = useState(false);
+  34 |   const [creatingOccasion, setCreatingOccasion] = useState(false);
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./app/memories/admin/AdminPanel.tsx
+    ./app/memories/admin/page.tsx
+
+
+    at <unknown> (Error: ./app/memories/admin/AdminPanel.tsx:31:10)
+    at <unknown> (Error: (./app/memories/admin/AdminPanel.tsx:31:10)
+[browser] Uncaught Error: ./app/memories/admin/AdminPanel.tsx:31:10
+the name `pendingPhotos` is defined multiple times
+  29 |   const [workingApprovalId, setWorkingApprovalId] = useState("");
+  30 |   const [selectedAlbumId, setSelectedAlbumId] = useState(initialAlbums[0]?.id || "");
+> 31 |   const [pendingPhotos, setPendingPhotos] = useState<PendingPhoto[]>([]);
+     |          ^^^^^^^^^^^^^
+  32 |   const [coverIndex, setCoverIndex] = useState(0);
+  33 |   const [creating, setCreating] = useState(false);
+  34 |   const [creatingOccasion, setCreatingOccasion] = useState(false);
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./app/memories/admin/AdminPanel.tsx
+    ./app/memories/admin/page.tsx
+
+
+    at <unknown> (Error: ./app/memories/admin/AdminPanel.tsx:31:10)
+    at <unknown> (Error: (./app/memories/admin/AdminPanel.tsx:31:10)
+[browser] Uncaught Error: ./app/memories/admin/AdminPanel.tsx:31:10
+the name `pendingPhotos` is defined multiple times
+  29 |   const [workingApprovalId, setWorkingApprovalId] = useState("");
+  30 |   const [selectedAlbumId, setSelectedAlbumId] = useState(initialAlbums[0]?.id || "");
+> 31 |   const [pendingPhotos, setPendingPhotos] = useState<PendingPhoto[]>([]);
+     |          ^^^^^^^^^^^^^
+  32 |   const [coverIndex, setCoverIndex] = useState(0);
+  33 |   const [creating, setCreating] = useState(false);
+  34 |   const [creatingOccasion, setCreatingOccasion] = useState(false);
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./app/memories/admin/AdminPanel.tsx
+    ./app/memories/admin/page.tsx
+
+
+    at <unknown> (Error: ./app/memories/admin/AdminPanel.tsx:31:10)
+    at <unknown> (Error: (./app/memories/admin/AdminPanel.tsx:31:10)
+[browser] Uncaught Error: ./app/memories/admin/AdminPanel.tsx:31:10
+the name `pendingPhotos` is defined multiple times
+  29 |   const [workingApprovalId, setWorkingApprovalId] = useState("");
+  30 |   const [selectedAlbumId, setSelectedAlbumId] = useState(initialAlbums[0]?.id || "");
+> 31 |   const [pendingPhotos, setPendingPhotos] = useState<PendingPhoto[]>([]);
+     |          ^^^^^^^^^^^^^
+  32 |   const [coverIndex, setCoverIndex] = useState(0);
+  33 |   const [creating, setCreating] = useState(false);
+  34 |   const [creatingOccasion, setCreatingOccasion] = useState(false);
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./app/memories/admin/AdminPanel.tsx
+    ./app/memories/admin/page.tsx
+
+
+    at <unknown> (Error: ./app/memories/admin/AdminPanel.tsx:31:10)
+    at <unknown> (Error: (./app/memories/admin/AdminPanel.tsx:31:10)
+[browser] Uncaught Error: ./app/memories/admin/AdminPanel.tsx:31:10
+the name `pendingPhotos` is defined multiple times
+  29 |   const [workingApprovalId, setWorkingApprovalId] = useState("");
+  30 |   const [selectedAlbumId, setSelectedAlbumId] = useState(initialAlbums[0]?.id || "");
+> 31 |   const [pendingPhotos, setPendingPhotos] = useState<PendingPhoto[]>([]);
+     |          ^^^^^^^^^^^^^
+  32 |   const [coverIndex, setCoverIndex] = useState(0);
+  33 |   const [creating, setCreating] = useState(false);
+  34 |   const [creatingOccasion, setCreatingOccasion] = useState(false);
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./app/memories/admin/AdminPanel.tsx
+    ./app/memories/admin/page.tsx
+
+
+    at <unknown> (Error: ./app/memories/admin/AdminPanel.tsx:31:10)
+    at <unknown> (Error: (./app/memories/admin/AdminPanel.tsx:31:10)
+[browser] Uncaught Error: ./app/memories/admin/AdminPanel.tsx:31:10
+the name `pendingPhotos` is defined multiple times
+  29 |   const [workingApprovalId, setWorkingApprovalId] = useState("");
+  30 |   const [selectedAlbumId, setSelectedAlbumId] = useState(initialAlbums[0]?.id || "");
+> 31 |   const [pendingPhotos, setPendingPhotos] = useState<PendingPhoto[]>([]);
+     |          ^^^^^^^^^^^^^
+  32 |   const [coverIndex, setCoverIndex] = useState(0);
+  33 |   const [creating, setCreating] = useState(false);
+  34 |   const [creatingOccasion, setCreatingOccasion] = useState(false);
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./app/memories/admin/AdminPanel.tsx
+    ./app/memories/admin/page.tsx
+
+
+    at <unknown> (Error: ./app/memories/admin/AdminPanel.tsx:31:10)
+    at <unknown> (Error: (./app/memories/admin/AdminPanel.tsx:31:10)
+[browser] Uncaught Error: ./app/memories/admin/AdminPanel.tsx:31:10
+the name `pendingPhotos` is defined multiple times
+  29 |   const [workingApprovalId, setWorkingApprovalId] = useState("");
+  30 |   const [selectedAlbumId, setSelectedAlbumId] = useState(initialAlbums[0]?.id || "");
+> 31 |   const [pendingPhotos, setPendingPhotos] = useState<PendingPhoto[]>([]);
+     |          ^^^^^^^^^^^^^
+  32 |   const [coverIndex, setCoverIndex] = useState(0);
+  33 |   const [creating, setCreating] = useState(false);
+  34 |   const [creatingOccasion, setCreatingOccasion] = useState(false);
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./app/memories/admin/AdminPanel.tsx
+    ./app/memories/admin/page.tsx
+
+
+    at <unknown> (Error: ./app/memories/admin/AdminPanel.tsx:31:10)
+    at <unknown> (Error: (./app/memories/admin/AdminPanel.tsx:31:10)
+[browser] ./app/memories/admin/AdminPanel.tsx:31:10
+the name `pendingPhotos` is defined multiple times
+  29 |   const [workingApprovalId, setWorkingApprovalId] = useState("");
+  30 |   const [selectedAlbumId, setSelectedAlbumId] = useState(initialAlbums[0]?.id || "");
+> 31 |   const [pendingPhotos, setPendingPhotos] = useState<PendingPhoto[]>([]);
+     |          ^^^^^^^^^^^^^
+  32 |   const [coverIndex, setCoverIndex] = useState(0);
+  33 |   const [creating, setCreating] = useState(false);
+  34 |   const [creatingOccasion, setCreatingOccasion] = useState(false);
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./app/memories/admin/AdminPanel.tsx
+    ./app/memories/admin/page.tsx 
+[browser] ./app/memories/admin/AdminPanel.tsx:31:25
+the name `setPendingPhotos` is defined multiple times
+  29 |   const [workingApprovalId, setWorkingApprovalId] = useState("");
+  30 |   const [selectedAlbumId, setSelectedAlbumId] = useState(initialAlbums[0]?.id || "");
+> 31 |   const [pendingPhotos, setPendingPhotos] = useState<PendingPhoto[]>([]);
+     |                         ^^^^^^^^^^^^^^^^
+  32 |   const [coverIndex, setCoverIndex] = useState(0);
+  33 |   const [creating, setCreating] = useState(false);
+  34 |   const [creatingOccasion, setCreatingOccasion] = useState(false);
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./app/memories/admin/AdminPanel.tsx
+    ./app/memories/admin/page.tsx 
+[browser] ./app/memories/admin/AdminPanel.tsx:31:10
+the name `pendingPhotos` is defined multiple times
+  29 |   const [workingApprovalId, setWorkingApprovalId] = useState("");
+  30 |   const [selectedAlbumId, setSelectedAlbumId] = useState(initialAlbums[0]?.id || "");
+> 31 |   const [pendingPhotos, setPendingPhotos] = useState<PendingPhoto[]>([]);
+     |          ^^^^^^^^^^^^^
+  32 |   const [coverIndex, setCoverIndex] = useState(0);
+  33 |   const [creating, setCreating] = useState(false);
+  34 |   const [creatingOccasion, setCreatingOccasion] = useState(false);
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./app/memories/admin/AdminPanel.tsx
+    ./app/memories/admin/page.tsx 
+[browser] ./app/memories/admin/AdminPanel.tsx:31:25
+the name `setPendingPhotos` is defined multiple times
+  29 |   const [workingApprovalId, setWorkingApprovalId] = useState("");
+  30 |   const [selectedAlbumId, setSelectedAlbumId] = useState(initialAlbums[0]?.id || "");
+> 31 |   const [pendingPhotos, setPendingPhotos] = useState<PendingPhoto[]>([]);
+     |                         ^^^^^^^^^^^^^^^^
+  32 |   const [coverIndex, setCoverIndex] = useState(0);
+  33 |   const [creating, setCreating] = useState(false);
+  34 |   const [creatingOccasion, setCreatingOccasion] = useState(false);
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./app/memories/admin/AdminPanel.tsx
+    ./app/memories/admin/page.tsx 
+[browser] ./app/memories/admin/AdminPanel.tsx:31:10
+the name `pendingPhotos` is defined multiple times
+  29 |   const [workingApprovalId, setWorkingApprovalId] = useState("");
+  30 |   const [selectedAlbumId, setSelectedAlbumId] = useState(initialAlbums[0]?.id || "");
+> 31 |   const [pendingPhotos, setPendingPhotos] = useState<PendingPhoto[]>([]);
+     |          ^^^^^^^^^^^^^
+  32 |   const [coverIndex, setCoverIndex] = useState(0);
+  33 |   const [creating, setCreating] = useState(false);
+  34 |   const [creatingOccasion, setCreatingOccasion] = useState(false);
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./app/memories/admin/AdminPanel.tsx
+    ./app/memories/admin/page.tsx 
+[browser] ./app/memories/admin/AdminPanel.tsx:31:25
+the name `setPendingPhotos` is defined multiple times
+  29 |   const [workingApprovalId, setWorkingApprovalId] = useState("");
+  30 |   const [selectedAlbumId, setSelectedAlbumId] = useState(initialAlbums[0]?.id || "");
+> 31 |   const [pendingPhotos, setPendingPhotos] = useState<PendingPhoto[]>([]);
+     |                         ^^^^^^^^^^^^^^^^
+  32 |   const [coverIndex, setCoverIndex] = useState(0);
+  33 |   const [creating, setCreating] = useState(false);
+  34 |   const [creatingOccasion, setCreatingOccasion] = useState(false);
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./app/memories/admin/AdminPanel.tsx
+    ./app/memories/admin/page.tsx 
+[browser] ./app/memories/admin/AdminPanel.tsx:31:10
+the name `pendingPhotos` is defined multiple times
+  29 |   const [workingApprovalId, setWorkingApprovalId] = useState("");
+  30 |   const [selectedAlbumId, setSelectedAlbumId] = useState(initialAlbums[0]?.id || "");
+> 31 |   const [pendingPhotos, setPendingPhotos] = useState<PendingPhoto[]>([]);
+     |          ^^^^^^^^^^^^^
+  32 |   const [coverIndex, setCoverIndex] = useState(0);
+  33 |   const [creating, setCreating] = useState(false);
+  34 |   const [creatingOccasion, setCreatingOccasion] = useState(false);
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./app/memories/admin/AdminPanel.tsx
+    ./app/memories/admin/page.tsx 
+[browser] ./app/memories/admin/AdminPanel.tsx:31:25
+the name `setPendingPhotos` is defined multiple times
+  29 |   const [workingApprovalId, setWorkingApprovalId] = useState("");
+  30 |   const [selectedAlbumId, setSelectedAlbumId] = useState(initialAlbums[0]?.id || "");
+> 31 |   const [pendingPhotos, setPendingPhotos] = useState<PendingPhoto[]>([]);
+     |                         ^^^^^^^^^^^^^^^^
+  32 |   const [coverIndex, setCoverIndex] = useState(0);
+  33 |   const [creating, setCreating] = useState(false);
+  34 |   const [creatingOccasion, setCreatingOccasion] = useState(false);
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./app/memories/admin/AdminPanel.tsx
+    ./app/memories/admin/page.tsx 
+[browser] ./app/memories/admin/AdminPanel.tsx:31:10
+the name `pendingPhotos` is defined multiple times
+  29 |   const [workingApprovalId, setWorkingApprovalId] = useState("");
+  30 |   const [selectedAlbumId, setSelectedAlbumId] = useState(initialAlbums[0]?.id || "");
+> 31 |   const [pendingPhotos, setPendingPhotos] = useState<PendingPhoto[]>([]);
+     |          ^^^^^^^^^^^^^
+  32 |   const [coverIndex, setCoverIndex] = useState(0);
+  33 |   const [creating, setCreating] = useState(false);
+  34 |   const [creatingOccasion, setCreatingOccasion] = useState(false);
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./app/memories/admin/AdminPanel.tsx
+    ./app/memories/admin/page.tsx 
+[browser] ./app/memories/admin/AdminPanel.tsx:31:25
+the name `setPendingPhotos` is defined multiple times
+  29 |   const [workingApprovalId, setWorkingApprovalId] = useState("");
+  30 |   const [selectedAlbumId, setSelectedAlbumId] = useState(initialAlbums[0]?.id || "");
+> 31 |   const [pendingPhotos, setPendingPhotos] = useState<PendingPhoto[]>([]);
+     |                         ^^^^^^^^^^^^^^^^
+  32 |   const [coverIndex, setCoverIndex] = useState(0);
+  33 |   const [creating, setCreating] = useState(false);
+  34 |   const [creatingOccasion, setCreatingOccasion] = useState(false);
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./app/memories/admin/AdminPanel.tsx
+    ./app/memories/admin/page.tsx 
+[browser] ./app/memories/admin/AdminPanel.tsx:31:10
+the name `pendingPhotos` is defined multiple times
+  29 |   const [workingApprovalId, setWorkingApprovalId] = useState("");
+  30 |   const [selectedAlbumId, setSelectedAlbumId] = useState(initialAlbums[0]?.id || "");
+> 31 |   const [pendingPhotos, setPendingPhotos] = useState<PendingPhoto[]>([]);
+     |          ^^^^^^^^^^^^^
+  32 |   const [coverIndex, setCoverIndex] = useState(0);
+  33 |   const [creating, setCreating] = useState(false);
+  34 |   const [creatingOccasion, setCreatingOccasion] = useState(false);
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./app/memories/admin/AdminPanel.tsx
+    ./app/memories/admin/page.tsx 
+[browser] ./app/memories/admin/AdminPanel.tsx:31:25
+the name `setPendingPhotos` is defined multiple times
+  29 |   const [workingApprovalId, setWorkingApprovalId] = useState("");
+  30 |   const [selectedAlbumId, setSelectedAlbumId] = useState(initialAlbums[0]?.id || "");
+> 31 |   const [pendingPhotos, setPendingPhotos] = useState<PendingPhoto[]>([]);
+     |                         ^^^^^^^^^^^^^^^^
+  32 |   const [coverIndex, setCoverIndex] = useState(0);
+  33 |   const [creating, setCreating] = useState(false);
+  34 |   const [creatingOccasion, setCreatingOccasion] = useState(false);
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./app/memories/admin/AdminPanel.tsx
+    ./app/memories/admin/page.tsx 
+[browser] ./app/memories/admin/AdminPanel.tsx:31:10
+the name `pendingPhotos` is defined multiple times
+  29 |   const [workingApprovalId, setWorkingApprovalId] = useState("");
+  30 |   const [selectedAlbumId, setSelectedAlbumId] = useState(initialAlbums[0]?.id || "");
+> 31 |   const [pendingPhotos, setPendingPhotos] = useState<PendingPhoto[]>([]);
+     |          ^^^^^^^^^^^^^
+  32 |   const [coverIndex, setCoverIndex] = useState(0);
+  33 |   const [creating, setCreating] = useState(false);
+  34 |   const [creatingOccasion, setCreatingOccasion] = useState(false);
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./app/memories/admin/AdminPanel.tsx
+    ./app/memories/admin/page.tsx 
+[browser] ./app/memories/admin/AdminPanel.tsx:31:25
+the name `setPendingPhotos` is defined multiple times
+  29 |   const [workingApprovalId, setWorkingApprovalId] = useState("");
+  30 |   const [selectedAlbumId, setSelectedAlbumId] = useState(initialAlbums[0]?.id || "");
+> 31 |   const [pendingPhotos, setPendingPhotos] = useState<PendingPhoto[]>([]);
+     |                         ^^^^^^^^^^^^^^^^
+  32 |   const [coverIndex, setCoverIndex] = useState(0);
+  33 |   const [creating, setCreating] = useState(false);
+  34 |   const [creatingOccasion, setCreatingOccasion] = useState(false);
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./app/memories/admin/AdminPanel.tsx
+    ./app/memories/admin/page.tsx 
+[browser] ./app/memories/admin/AdminPanel.tsx:31:10
+the name `pendingPhotos` is defined multiple times
+  29 |   const [workingApprovalId, setWorkingApprovalId] = useState("");
+  30 |   const [selectedAlbumId, setSelectedAlbumId] = useState(initialAlbums[0]?.id || "");
+> 31 |   const [pendingPhotos, setPendingPhotos] = useState<PendingPhoto[]>([]);
+     |          ^^^^^^^^^^^^^
+  32 |   const [coverIndex, setCoverIndex] = useState(0);
+  33 |   const [creating, setCreating] = useState(false);
+  34 |   const [creatingOccasion, setCreatingOccasion] = useState(false);
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./app/memories/admin/AdminPanel.tsx
+    ./app/memories/admin/page.tsx 
+[browser] ./app/memories/admin/AdminPanel.tsx:31:25
+the name `setPendingPhotos` is defined multiple times
+  29 |   const [workingApprovalId, setWorkingApprovalId] = useState("");
+  30 |   const [selectedAlbumId, setSelectedAlbumId] = useState(initialAlbums[0]?.id || "");
+> 31 |   const [pendingPhotos, setPendingPhotos] = useState<PendingPhoto[]>([]);
+     |                         ^^^^^^^^^^^^^^^^
+  32 |   const [coverIndex, setCoverIndex] = useState(0);
+  33 |   const [creating, setCreating] = useState(false);
+  34 |   const [creatingOccasion, setCreatingOccasion] = useState(false);
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./app/memories/admin/AdminPanel.tsx
+    ./app/memories/admin/page.tsx 
+[browser] ./app/memories/admin/AdminPanel.tsx:31:10
+the name `pendingPhotos` is defined multiple times
+  29 |   const [workingApprovalId, setWorkingApprovalId] = useState("");
+  30 |   const [selectedAlbumId, setSelectedAlbumId] = useState(initialAlbums[0]?.id || "");
+> 31 |   const [pendingPhotos, setPendingPhotos] = useState<PendingPhoto[]>([]);
+     |          ^^^^^^^^^^^^^
+  32 |   const [coverIndex, setCoverIndex] = useState(0);
+  33 |   const [creating, setCreating] = useState(false);
+  34 |   const [creatingOccasion, setCreatingOccasion] = useState(false);
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./app/memories/admin/AdminPanel.tsx
+    ./app/memories/admin/page.tsx 
+[browser] ./app/memories/admin/AdminPanel.tsx:31:25
+the name `setPendingPhotos` is defined multiple times
+  29 |   const [workingApprovalId, setWorkingApprovalId] = useState("");
+  30 |   const [selectedAlbumId, setSelectedAlbumId] = useState(initialAlbums[0]?.id || "");
+> 31 |   const [pendingPhotos, setPendingPhotos] = useState<PendingPhoto[]>([]);
+     |                         ^^^^^^^^^^^^^^^^
+  32 |   const [coverIndex, setCoverIndex] = useState(0);
+  33 |   const [creating, setCreating] = useState(false);
+  34 |   const [creatingOccasion, setCreatingOccasion] = useState(false);
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./app/memories/admin/AdminPanel.tsx
+    ./app/memories/admin/page.tsx 
+[browser] ./app/memories/admin/AdminPanel.tsx:31:10
+the name `pendingPhotos` is defined multiple times
+  29 |   const [workingApprovalId, setWorkingApprovalId] = useState("");
+  30 |   const [selectedAlbumId, setSelectedAlbumId] = useState(initialAlbums[0]?.id || "");
+> 31 |   const [pendingPhotos, setPendingPhotos] = useState<PendingPhoto[]>([]);
+     |          ^^^^^^^^^^^^^
+  32 |   const [coverIndex, setCoverIndex] = useState(0);
+  33 |   const [creating, setCreating] = useState(false);
+  34 |   const [creatingOccasion, setCreatingOccasion] = useState(false);
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./app/memories/admin/AdminPanel.tsx
+    ./app/memories/admin/page.tsx 
+[browser] ./app/memories/admin/AdminPanel.tsx:31:25
+the name `setPendingPhotos` is defined multiple times
+  29 |   const [workingApprovalId, setWorkingApprovalId] = useState("");
+  30 |   const [selectedAlbumId, setSelectedAlbumId] = useState(initialAlbums[0]?.id || "");
+> 31 |   const [pendingPhotos, setPendingPhotos] = useState<PendingPhoto[]>([]);
+     |                         ^^^^^^^^^^^^^^^^
+  32 |   const [coverIndex, setCoverIndex] = useState(0);
+  33 |   const [creating, setCreating] = useState(false);
+  34 |   const [creatingOccasion, setCreatingOccasion] = useState(false);
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./app/memories/admin/AdminPanel.tsx
+    ./app/memories/admin/page.tsx 
+[browser] ./app/memories/admin/AdminPanel.tsx:31:10
+the name `pendingPhotos` is defined multiple times
+  29 |   const [workingApprovalId, setWorkingApprovalId] = useState("");
+  30 |   const [selectedAlbumId, setSelectedAlbumId] = useState(initialAlbums[0]?.id || "");
+> 31 |   const [pendingPhotos, setPendingPhotos] = useState<PendingPhoto[]>([]);
+     |          ^^^^^^^^^^^^^
+  32 |   const [coverIndex, setCoverIndex] = useState(0);
+  33 |   const [creating, setCreating] = useState(false);
+  34 |   const [creatingOccasion, setCreatingOccasion] = useState(false);
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./app/memories/admin/AdminPanel.tsx
+    ./app/memories/admin/page.tsx 
+[browser] ./app/memories/admin/AdminPanel.tsx:31:25
+the name `setPendingPhotos` is defined multiple times
+  29 |   const [workingApprovalId, setWorkingApprovalId] = useState("");
+  30 |   const [selectedAlbumId, setSelectedAlbumId] = useState(initialAlbums[0]?.id || "");
+> 31 |   const [pendingPhotos, setPendingPhotos] = useState<PendingPhoto[]>([]);
+     |                         ^^^^^^^^^^^^^^^^
+  32 |   const [coverIndex, setCoverIndex] = useState(0);
+  33 |   const [creating, setCreating] = useState(false);
+  34 |   const [creatingOccasion, setCreatingOccasion] = useState(false);
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./app/memories/admin/AdminPanel.tsx
+    ./app/memories/admin/page.tsx 
+[browser] ./app/memories/admin/AdminPanel.tsx:31:10
+the name `pendingPhotos` is defined multiple times
+  29 |   const [workingApprovalId, setWorkingApprovalId] = useState("");
+  30 |   const [selectedAlbumId, setSelectedAlbumId] = useState(initialAlbums[0]?.id || "");
+> 31 |   const [pendingPhotos, setPendingPhotos] = useState<PendingPhoto[]>([]);
+     |          ^^^^^^^^^^^^^
+  32 |   const [coverIndex, setCoverIndex] = useState(0);
+  33 |   const [creating, setCreating] = useState(false);
+  34 |   const [creatingOccasion, setCreatingOccasion] = useState(false);
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./app/memories/admin/AdminPanel.tsx
+    ./app/memories/admin/page.tsx 
+[browser] ./app/memories/admin/AdminPanel.tsx:31:25
+the name `setPendingPhotos` is defined multiple times
+  29 |   const [workingApprovalId, setWorkingApprovalId] = useState("");
+  30 |   const [selectedAlbumId, setSelectedAlbumId] = useState(initialAlbums[0]?.id || "");
+> 31 |   const [pendingPhotos, setPendingPhotos] = useState<PendingPhoto[]>([]);
+     |                         ^^^^^^^^^^^^^^^^
+  32 |   const [coverIndex, setCoverIndex] = useState(0);
+  33 |   const [creating, setCreating] = useState(false);
+  34 |   const [creatingOccasion, setCreatingOccasion] = useState(false);
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./app/memories/admin/AdminPanel.tsx
+    ./app/memories/admin/page.tsx 
+[browser] ./app/memories/admin/AdminPanel.tsx:31:10
+the name `pendingPhotos` is defined multiple times
+  29 |   const [workingApprovalId, setWorkingApprovalId] = useState("");
+  30 |   const [selectedAlbumId, setSelectedAlbumId] = useState(initialAlbums[0]?.id || "");
+> 31 |   const [pendingPhotos, setPendingPhotos] = useState<PendingPhoto[]>([]);
+     |          ^^^^^^^^^^^^^
+  32 |   const [coverIndex, setCoverIndex] = useState(0);
+  33 |   const [creating, setCreating] = useState(false);
+  34 |   const [creatingOccasion, setCreatingOccasion] = useState(false);
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./app/memories/admin/AdminPanel.tsx
+    ./app/memories/admin/page.tsx 
+[browser] ./app/memories/admin/AdminPanel.tsx:31:25
+the name `setPendingPhotos` is defined multiple times
+  29 |   const [workingApprovalId, setWorkingApprovalId] = useState("");
+  30 |   const [selectedAlbumId, setSelectedAlbumId] = useState(initialAlbums[0]?.id || "");
+> 31 |   const [pendingPhotos, setPendingPhotos] = useState<PendingPhoto[]>([]);
+     |                         ^^^^^^^^^^^^^^^^
+  32 |   const [coverIndex, setCoverIndex] = useState(0);
+  33 |   const [creating, setCreating] = useState(false);
+  34 |   const [creatingOccasion, setCreatingOccasion] = useState(false);
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./app/memories/admin/AdminPanel.tsx
+    ./app/memories/admin/page.tsx 
+[browser] ./app/memories/admin/AdminPanel.tsx:31:10
+the name `pendingPhotos` is defined multiple times
+  29 |   const [workingApprovalId, setWorkingApprovalId] = useState("");
+  30 |   const [selectedAlbumId, setSelectedAlbumId] = useState(initialAlbums[0]?.id || "");
+> 31 |   const [pendingPhotos, setPendingPhotos] = useState<PendingPhoto[]>([]);
+     |          ^^^^^^^^^^^^^
+  32 |   const [coverIndex, setCoverIndex] = useState(0);
+  33 |   const [creating, setCreating] = useState(false);
+  34 |   const [creatingOccasion, setCreatingOccasion] = useState(false);
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./app/memories/admin/AdminPanel.tsx
+    ./app/memories/admin/page.tsx 
+[browser] ./app/memories/admin/AdminPanel.tsx:31:25
+the name `setPendingPhotos` is defined multiple times
+  29 |   const [workingApprovalId, setWorkingApprovalId] = useState("");
+  30 |   const [selectedAlbumId, setSelectedAlbumId] = useState(initialAlbums[0]?.id || "");
+> 31 |   const [pendingPhotos, setPendingPhotos] = useState<PendingPhoto[]>([]);
+     |                         ^^^^^^^^^^^^^^^^
+  32 |   const [coverIndex, setCoverIndex] = useState(0);
+  33 |   const [creating, setCreating] = useState(false);
+  34 |   const [creatingOccasion, setCreatingOccasion] = useState(false);
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./app/memories/admin/AdminPanel.tsx
+    ./app/memories/admin/page.tsx 
+[browser] ./app/memories/admin/AdminPanel.tsx:31:10
+the name `pendingPhotos` is defined multiple times
+  29 |   const [workingApprovalId, setWorkingApprovalId] = useState("");
+  30 |   const [selectedAlbumId, setSelectedAlbumId] = useState(initialAlbums[0]?.id || "");
+> 31 |   const [pendingPhotos, setPendingPhotos] = useState<PendingPhoto[]>([]);
+     |          ^^^^^^^^^^^^^
+  32 |   const [coverIndex, setCoverIndex] = useState(0);
+  33 |   const [creating, setCreating] = useState(false);
+  34 |   const [creatingOccasion, setCreatingOccasion] = useState(false);
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./app/memories/admin/AdminPanel.tsx
+    ./app/memories/admin/page.tsx 
+[browser] ./app/memories/admin/AdminPanel.tsx:31:25
+the name `setPendingPhotos` is defined multiple times
+  29 |   const [workingApprovalId, setWorkingApprovalId] = useState("");
+  30 |   const [selectedAlbumId, setSelectedAlbumId] = useState(initialAlbums[0]?.id || "");
+> 31 |   const [pendingPhotos, setPendingPhotos] = useState<PendingPhoto[]>([]);
+     |                         ^^^^^^^^^^^^^^^^
+  32 |   const [coverIndex, setCoverIndex] = useState(0);
+  33 |   const [creating, setCreating] = useState(false);
+  34 |   const [creatingOccasion, setCreatingOccasion] = useState(false);
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./app/memories/admin/AdminPanel.tsx
+    ./app/memories/admin/page.tsx 
+[browser] ./app/memories/admin/AdminPanel.tsx:31:10
+the name `pendingPhotos` is defined multiple times
+  29 |   const [workingApprovalId, setWorkingApprovalId] = useState("");
+  30 |   const [selectedAlbumId, setSelectedAlbumId] = useState(initialAlbums[0]?.id || "");
+> 31 |   const [pendingPhotos, setPendingPhotos] = useState<PendingPhoto[]>([]);
+     |          ^^^^^^^^^^^^^
+  32 |   const [coverIndex, setCoverIndex] = useState(0);
+  33 |   const [creating, setCreating] = useState(false);
+  34 |   const [creatingOccasion, setCreatingOccasion] = useState(false);
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./app/memories/admin/AdminPanel.tsx
+    ./app/memories/admin/page.tsx 
+[browser] ./app/memories/admin/AdminPanel.tsx:31:25
+the name `setPendingPhotos` is defined multiple times
+  29 |   const [workingApprovalId, setWorkingApprovalId] = useState("");
+  30 |   const [selectedAlbumId, setSelectedAlbumId] = useState(initialAlbums[0]?.id || "");
+> 31 |   const [pendingPhotos, setPendingPhotos] = useState<PendingPhoto[]>([]);
+     |                         ^^^^^^^^^^^^^^^^
+  32 |   const [coverIndex, setCoverIndex] = useState(0);
+  33 |   const [creating, setCreating] = useState(false);
+  34 |   const [creatingOccasion, setCreatingOccasion] = useState(false);
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./app/memories/admin/AdminPanel.tsx
+    ./app/memories/admin/page.tsx 
+[browser] ./app/memories/admin/AdminPanel.tsx:31:10
+the name `pendingPhotos` is defined multiple times
+  29 |   const [workingApprovalId, setWorkingApprovalId] = useState("");
+  30 |   const [selectedAlbumId, setSelectedAlbumId] = useState(initialAlbums[0]?.id || "");
+> 31 |   const [pendingPhotos, setPendingPhotos] = useState<PendingPhoto[]>([]);
+     |          ^^^^^^^^^^^^^
+  32 |   const [coverIndex, setCoverIndex] = useState(0);
+  33 |   const [creating, setCreating] = useState(false);
+  34 |   const [creatingOccasion, setCreatingOccasion] = useState(false);
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./app/memories/admin/AdminPanel.tsx
+    ./app/memories/admin/page.tsx 
+[browser] ./app/memories/admin/AdminPanel.tsx:31:25
+the name `setPendingPhotos` is defined multiple times
+  29 |   const [workingApprovalId, setWorkingApprovalId] = useState("");
+  30 |   const [selectedAlbumId, setSelectedAlbumId] = useState(initialAlbums[0]?.id || "");
+> 31 |   const [pendingPhotos, setPendingPhotos] = useState<PendingPhoto[]>([]);
+     |                         ^^^^^^^^^^^^^^^^
+  32 |   const [coverIndex, setCoverIndex] = useState(0);
+  33 |   const [creating, setCreating] = useState(false);
+  34 |   const [creatingOccasion, setCreatingOccasion] = useState(false);
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./app/memories/admin/AdminPanel.tsx
+    ./app/memories/admin/page.tsx 
+[browser] ./app/memories/admin/AdminPanel.tsx:31:10
+the name `pendingPhotos` is defined multiple times
+  29 |   const [workingApprovalId, setWorkingApprovalId] = useState("");
+  30 |   const [selectedAlbumId, setSelectedAlbumId] = useState(initialAlbums[0]?.id || "");
+> 31 |   const [pendingPhotos, setPendingPhotos] = useState<PendingPhoto[]>([]);
+     |          ^^^^^^^^^^^^^
+  32 |   const [coverIndex, setCoverIndex] = useState(0);
+  33 |   const [creating, setCreating] = useState(false);
+  34 |   const [creatingOccasion, setCreatingOccasion] = useState(false);
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./app/memories/admin/AdminPanel.tsx
+    ./app/memories/admin/page.tsx 
+[browser] ./app/memories/admin/AdminPanel.tsx:31:25
+the name `setPendingPhotos` is defined multiple times
+  29 |   const [workingApprovalId, setWorkingApprovalId] = useState("");
+  30 |   const [selectedAlbumId, setSelectedAlbumId] = useState(initialAlbums[0]?.id || "");
+> 31 |   const [pendingPhotos, setPendingPhotos] = useState<PendingPhoto[]>([]);
+     |                         ^^^^^^^^^^^^^^^^
+  32 |   const [coverIndex, setCoverIndex] = useState(0);
+  33 |   const [creating, setCreating] = useState(false);
+  34 |   const [creatingOccasion, setCreatingOccasion] = useState(false);
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./app/memories/admin/AdminPanel.tsx
+    ./app/memories/admin/page.tsx 
+[browser] ./app/memories/admin/AdminPanel.tsx:31:10
+the name `pendingPhotos` is defined multiple times
+  29 |   const [workingApprovalId, setWorkingApprovalId] = useState("");
+  30 |   const [selectedAlbumId, setSelectedAlbumId] = useState(initialAlbums[0]?.id || "");
+> 31 |   const [pendingPhotos, setPendingPhotos] = useState<PendingPhoto[]>([]);
+     |          ^^^^^^^^^^^^^
+  32 |   const [coverIndex, setCoverIndex] = useState(0);
+  33 |   const [creating, setCreating] = useState(false);
+  34 |   const [creatingOccasion, setCreatingOccasion] = useState(false);
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./app/memories/admin/AdminPanel.tsx
+    ./app/memories/admin/page.tsx 
+[browser] ./app/memories/admin/AdminPanel.tsx:31:25
+the name `setPendingPhotos` is defined multiple times
+  29 |   const [workingApprovalId, setWorkingApprovalId] = useState("");
+  30 |   const [selectedAlbumId, setSelectedAlbumId] = useState(initialAlbums[0]?.id || "");
+> 31 |   const [pendingPhotos, setPendingPhotos] = useState<PendingPhoto[]>([]);
+     |                         ^^^^^^^^^^^^^^^^
+  32 |   const [coverIndex, setCoverIndex] = useState(0);
+  33 |   const [creating, setCreating] = useState(false);
+  34 |   const [creatingOccasion, setCreatingOccasion] = useState(false);
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./app/memories/admin/AdminPanel.tsx
+    ./app/memories/admin/page.tsx 
+[browser] ./app/memories/admin/AdminPanel.tsx:31:10
+the name `pendingPhotos` is defined multiple times
+  29 |   const [workingApprovalId, setWorkingApprovalId] = useState("");
+  30 |   const [selectedAlbumId, setSelectedAlbumId] = useState(initialAlbums[0]?.id || "");
+> 31 |   const [pendingPhotos, setPendingPhotos] = useState<PendingPhoto[]>([]);
+     |          ^^^^^^^^^^^^^
+  32 |   const [coverIndex, setCoverIndex] = useState(0);
+  33 |   const [creating, setCreating] = useState(false);
+  34 |   const [creatingOccasion, setCreatingOccasion] = useState(false);
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./app/memories/admin/AdminPanel.tsx
+    ./app/memories/admin/page.tsx 
+[browser] ./app/memories/admin/AdminPanel.tsx:31:25
+the name `setPendingPhotos` is defined multiple times
+  29 |   const [workingApprovalId, setWorkingApprovalId] = useState("");
+  30 |   const [selectedAlbumId, setSelectedAlbumId] = useState(initialAlbums[0]?.id || "");
+> 31 |   const [pendingPhotos, setPendingPhotos] = useState<PendingPhoto[]>([]);
+     |                         ^^^^^^^^^^^^^^^^
+  32 |   const [coverIndex, setCoverIndex] = useState(0);
+  33 |   const [creating, setCreating] = useState(false);
+  34 |   const [creatingOccasion, setCreatingOccasion] = useState(false);
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./app/memories/admin/AdminPanel.tsx
+    ./app/memories/admin/page.tsx 
+[browser] ./app/memories/admin/AdminPanel.tsx:31:10
+the name `pendingPhotos` is defined multiple times
+  29 |   const [workingApprovalId, setWorkingApprovalId] = useState("");
+  30 |   const [selectedAlbumId, setSelectedAlbumId] = useState(initialAlbums[0]?.id || "");
+> 31 |   const [pendingPhotos, setPendingPhotos] = useState<PendingPhoto[]>([]);
+     |          ^^^^^^^^^^^^^
+  32 |   const [coverIndex, setCoverIndex] = useState(0);
+  33 |   const [creating, setCreating] = useState(false);
+  34 |   const [creatingOccasion, setCreatingOccasion] = useState(false);
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./app/memories/admin/AdminPanel.tsx
+    ./app/memories/admin/page.tsx 
+[browser] ./app/memories/admin/AdminPanel.tsx:31:25
+the name `setPendingPhotos` is defined multiple times
+  29 |   const [workingApprovalId, setWorkingApprovalId] = useState("");
+  30 |   const [selectedAlbumId, setSelectedAlbumId] = useState(initialAlbums[0]?.id || "");
+> 31 |   const [pendingPhotos, setPendingPhotos] = useState<PendingPhoto[]>([]);
+     |                         ^^^^^^^^^^^^^^^^
+  32 |   const [coverIndex, setCoverIndex] = useState(0);
+  33 |   const [creating, setCreating] = useState(false);
+  34 |   const [creatingOccasion, setCreatingOccasion] = useState(false);
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./app/memories/admin/AdminPanel.tsx
+    ./app/memories/admin/page.tsx 
+[browser] ./app/memories/admin/AdminPanel.tsx:31:10
+the name `pendingPhotos` is defined multiple times
+  29 |   const [workingApprovalId, setWorkingApprovalId] = useState("");
+  30 |   const [selectedAlbumId, setSelectedAlbumId] = useState(initialAlbums[0]?.id || "");
+> 31 |   const [pendingPhotos, setPendingPhotos] = useState<PendingPhoto[]>([]);
+     |          ^^^^^^^^^^^^^
+  32 |   const [coverIndex, setCoverIndex] = useState(0);
+  33 |   const [creating, setCreating] = useState(false);
+  34 |   const [creatingOccasion, setCreatingOccasion] = useState(false);
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./app/memories/admin/AdminPanel.tsx
+    ./app/memories/admin/page.tsx 
+[browser] ./app/memories/admin/AdminPanel.tsx:31:25
+the name `setPendingPhotos` is defined multiple times
+  29 |   const [workingApprovalId, setWorkingApprovalId] = useState("");
+  30 |   const [selectedAlbumId, setSelectedAlbumId] = useState(initialAlbums[0]?.id || "");
+> 31 |   const [pendingPhotos, setPendingPhotos] = useState<PendingPhoto[]>([]);
+     |                         ^^^^^^^^^^^^^^^^
+  32 |   const [coverIndex, setCoverIndex] = useState(0);
+  33 |   const [creating, setCreating] = useState(false);
+  34 |   const [creatingOccasion, setCreatingOccasion] = useState(false);
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./app/memories/admin/AdminPanel.tsx
+    ./app/memories/admin/page.tsx 
+[browser] ./app/memories/admin/AdminPanel.tsx:31:10
+the name `pendingPhotos` is defined multiple times
+  29 |   const [workingApprovalId, setWorkingApprovalId] = useState("");
+  30 |   const [selectedAlbumId, setSelectedAlbumId] = useState(initialAlbums[0]?.id || "");
+> 31 |   const [pendingPhotos, setPendingPhotos] = useState<PendingPhoto[]>([]);
+     |          ^^^^^^^^^^^^^
+  32 |   const [coverIndex, setCoverIndex] = useState(0);
+  33 |   const [creating, setCreating] = useState(false);
+  34 |   const [creatingOccasion, setCreatingOccasion] = useState(false);
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./app/memories/admin/AdminPanel.tsx
+    ./app/memories/admin/page.tsx 
+[browser] ./app/memories/admin/AdminPanel.tsx:31:25
+the name `setPendingPhotos` is defined multiple times
+  29 |   const [workingApprovalId, setWorkingApprovalId] = useState("");
+  30 |   const [selectedAlbumId, setSelectedAlbumId] = useState(initialAlbums[0]?.id || "");
+> 31 |   const [pendingPhotos, setPendingPhotos] = useState<PendingPhoto[]>([]);
+     |                         ^^^^^^^^^^^^^^^^
+  32 |   const [coverIndex, setCoverIndex] = useState(0);
+  33 |   const [creating, setCreating] = useState(false);
+  34 |   const [creatingOccasion, setCreatingOccasion] = useState(false);
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./app/memories/admin/AdminPanel.tsx
+    ./app/memories/admin/page.tsx 
+[browser] ./app/memories/admin/AdminPanel.tsx:31:10
+the name `pendingPhotos` is defined multiple times
+  29 |   const [workingApprovalId, setWorkingApprovalId] = useState("");
+  30 |   const [selectedAlbumId, setSelectedAlbumId] = useState(initialAlbums[0]?.id || "");
+> 31 |   const [pendingPhotos, setPendingPhotos] = useState<PendingPhoto[]>([]);
+     |          ^^^^^^^^^^^^^
+  32 |   const [coverIndex, setCoverIndex] = useState(0);
+  33 |   const [creating, setCreating] = useState(false);
+  34 |   const [creatingOccasion, setCreatingOccasion] = useState(false);
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./app/memories/admin/AdminPanel.tsx
+    ./app/memories/admin/page.tsx 
+[browser] ./app/memories/admin/AdminPanel.tsx:31:25
+the name `setPendingPhotos` is defined multiple times
+  29 |   const [workingApprovalId, setWorkingApprovalId] = useState("");
+  30 |   const [selectedAlbumId, setSelectedAlbumId] = useState(initialAlbums[0]?.id || "");
+> 31 |   const [pendingPhotos, setPendingPhotos] = useState<PendingPhoto[]>([]);
+     |                         ^^^^^^^^^^^^^^^^
+  32 |   const [coverIndex, setCoverIndex] = useState(0);
+  33 |   const [creating, setCreating] = useState(false);
+  34 |   const [creatingOccasion, setCreatingOccasion] = useState(false);
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./app/memories/admin/AdminPanel.tsx
+    ./app/memories/admin/page.tsx 
+[browser] ./app/memories/admin/AdminPanel.tsx:31:10
+the name `pendingPhotos` is defined multiple times
+  29 |   const [workingApprovalId, setWorkingApprovalId] = useState("");
+  30 |   const [selectedAlbumId, setSelectedAlbumId] = useState(initialAlbums[0]?.id || "");
+> 31 |   const [pendingPhotos, setPendingPhotos] = useState<PendingPhoto[]>([]);
+     |          ^^^^^^^^^^^^^
+  32 |   const [coverIndex, setCoverIndex] = useState(0);
+  33 |   const [creating, setCreating] = useState(false);
+  34 |   const [creatingOccasion, setCreatingOccasion] = useState(false);
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./app/memories/admin/AdminPanel.tsx
+    ./app/memories/admin/page.tsx 
+[browser] ./app/memories/admin/AdminPanel.tsx:31:25
+the name `setPendingPhotos` is defined multiple times
+  29 |   const [workingApprovalId, setWorkingApprovalId] = useState("");
+  30 |   const [selectedAlbumId, setSelectedAlbumId] = useState(initialAlbums[0]?.id || "");
+> 31 |   const [pendingPhotos, setPendingPhotos] = useState<PendingPhoto[]>([]);
+     |                         ^^^^^^^^^^^^^^^^
+  32 |   const [coverIndex, setCoverIndex] = useState(0);
+  33 |   const [creating, setCreating] = useState(false);
+  34 |   const [creatingOccasion, setCreatingOccasion] = useState(false);
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./app/memories/admin/AdminPanel.tsx
+    ./app/memories/admin/page.tsx 
+[browser] ./app/memories/admin/AdminPanel.tsx:31:10
+the name `pendingPhotos` is defined multiple times
+  29 |   const [workingApprovalId, setWorkingApprovalId] = useState("");
+  30 |   const [selectedAlbumId, setSelectedAlbumId] = useState(initialAlbums[0]?.id || "");
+> 31 |   const [pendingPhotos, setPendingPhotos] = useState<PendingPhoto[]>([]);
+     |          ^^^^^^^^^^^^^
+  32 |   const [coverIndex, setCoverIndex] = useState(0);
+  33 |   const [creating, setCreating] = useState(false);
+  34 |   const [creatingOccasion, setCreatingOccasion] = useState(false);
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./app/memories/admin/AdminPanel.tsx
+    ./app/memories/admin/page.tsx 
+[browser] ./app/memories/admin/AdminPanel.tsx:31:25
+the name `setPendingPhotos` is defined multiple times
+  29 |   const [workingApprovalId, setWorkingApprovalId] = useState("");
+  30 |   const [selectedAlbumId, setSelectedAlbumId] = useState(initialAlbums[0]?.id || "");
+> 31 |   const [pendingPhotos, setPendingPhotos] = useState<PendingPhoto[]>([]);
+     |                         ^^^^^^^^^^^^^^^^
+  32 |   const [coverIndex, setCoverIndex] = useState(0);
+  33 |   const [creating, setCreating] = useState(false);
+  34 |   const [creatingOccasion, setCreatingOccasion] = useState(false);
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./app/memories/admin/AdminPanel.tsx
+    ./app/memories/admin/page.tsx 
+[browser] ./app/memories/admin/AdminPanel.tsx:31:10
+the name `pendingPhotos` is defined multiple times
+  29 |   const [workingApprovalId, setWorkingApprovalId] = useState("");
+  30 |   const [selectedAlbumId, setSelectedAlbumId] = useState(initialAlbums[0]?.id || "");
+> 31 |   const [pendingPhotos, setPendingPhotos] = useState<PendingPhoto[]>([]);
+     |          ^^^^^^^^^^^^^
+  32 |   const [coverIndex, setCoverIndex] = useState(0);
+  33 |   const [creating, setCreating] = useState(false);
+  34 |   const [creatingOccasion, setCreatingOccasion] = useState(false);
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./app/memories/admin/AdminPanel.tsx
+    ./app/memories/admin/page.tsx 
+[browser] ./app/memories/admin/AdminPanel.tsx:31:25
+the name `setPendingPhotos` is defined multiple times
+  29 |   const [workingApprovalId, setWorkingApprovalId] = useState("");
+  30 |   const [selectedAlbumId, setSelectedAlbumId] = useState(initialAlbums[0]?.id || "");
+> 31 |   const [pendingPhotos, setPendingPhotos] = useState<PendingPhoto[]>([]);
+     |                         ^^^^^^^^^^^^^^^^
+  32 |   const [coverIndex, setCoverIndex] = useState(0);
+  33 |   const [creating, setCreating] = useState(false);
+  34 |   const [creatingOccasion, setCreatingOccasion] = useState(false);
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./app/memories/admin/AdminPanel.tsx
+    ./app/memories/admin/page.tsx 
+⚠ Fast Refresh had to perform a full reload due to a runtime error.
+⚠ Fast Refresh had to perform a full reload when ./node_modules/next/dist/shared/lib/router/router.js changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+⚠ Fast Refresh had to perform a full reload due to a runtime error.
+[browser] ⨯ unhandledRejection: TypeError: Cannot read properties of null (reading 'reset')
+    at createCategory (app/memories/admin/AdminPanel.tsx:137:25)
+  135 |       [...current, result.data].sort((a, b) => a.name.localeCompare(b.name))
+  136 |     );
+> 137 |     event.currentTarget.reset();
+      |                         ^
+  138 |     setCategoryStatus("Category added.");
+  139 |     setCreatingCategory(false);
+  140 |   }
