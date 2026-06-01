@@ -4,7 +4,7 @@ import { requireAdmin } from "@/lib/admin-auth";
 
 export async function PATCH(
   request: Request,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   const authError = await requireAdmin();
   if (authError) return authError;
