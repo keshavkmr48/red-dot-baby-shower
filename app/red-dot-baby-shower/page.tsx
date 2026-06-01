@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createClient } from "@supabase/supabase-js";
+import { featuredOccasion, normalizeTemplateConfig } from "@/lib/memories";
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
 const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
@@ -18,6 +19,13 @@ interface Memory {
   content: string;
   preview: string;
   created_at?: string;
+}
+
+interface Milestone {
+  title: string;
+  subtitle: string;
+  description: string;
+  image: string;
 }
 
 const BUCKETS: Record<Exclude<MemoryType, "text">, string> = {
@@ -37,7 +45,8 @@ const MEMORY_TYPE_LABELS: Record<MemoryType, string> = {
 
 const looksLikeFileName = (value: string) => /\.[a-z0-9]{2,5}$/i.test(value.trim());
 
-const MILESTONES = [
+// Default milestones (fallback)
+const DEFAULT_MILESTONES: Milestone[] = [
   {
     title: "The Red Dot Appears",
     subtitle: "The first time Shilpi saw the red dot.",
@@ -74,7 +83,53 @@ const MILESTONES = [
   },
 ];
 
+interface PageConfig {
+  heroTitle: string;
+  heroSubtitle: string;
+  journeyLabel: string;
+  journeyTitle: string;
+  journeyIntro: string;
+  milestones: Milestone[];
+  leaveWishLabel: string;
+  leaveWishTitle: string;
+  memoryWallTitle: string;
+  footerTitle: string;
+  footerText: string;
+  creators: string;
+  accentColor: string;
+}
+
+function getPageConfig(): PageConfig {
+  const config = normalizeTemplateConfig(featuredOccasion.template_config);
+  
+  let milestones = DEFAULT_MILESTONES;
+  if (config.milestonesJson) {
+    try {
+      milestones = JSON.parse(config.milestonesJson);
+    } catch (e) {
+      console.warn("Failed to parse milestones JSON, using defaults", e);
+    }
+  }
+  
+  return {
+    heroTitle: config.heroTitle || "Before you meet our child, enter the journey.",
+    heroSubtitle: config.heroSubtitle || "The story of a life that began as a tiny red dot.",
+    journeyLabel: config.journeyLabel || "THE JOURNEY OF RED DOT",
+    journeyTitle: config.journeyTitle || "Nine Months Inside Love",
+    journeyIntro: config.journeyIntro || "These scans were once medical reports. Today, they are the first chapters of Red Dot's story.",
+    milestones,
+    leaveWishLabel: config.leaveWishLabel || "A MESSAGE FOR RED DOT",
+    leaveWishTitle: config.leaveWishTitle || "Leave a Wish",
+    memoryWallTitle: config.memoryWallTitle || "Wishes for Red Dot",
+    footerTitle: config.footerTitle || "From Red Dot to Forever",
+    footerText: config.footerText || "Thank you for being part of this journey. Your presence is now part of Red Dot's story.",
+    creators: config.creators || "Shilpi & Keshav",
+    accentColor: config.accentColor || "#dc2626",
+  };
+}
+
 export default function RedDotExperience() {
+  const pageConfig = getPageConfig();
   const [guestName, setGuestName] = useState("");
   const [guestMessage, setGuestMessage] = useState("");
   const [memoryWall, setMemoryWall] = useState<Memory[]>([]);
@@ -115,10 +170,10 @@ export default function RedDotExperience() {
   useEffect(() => {
     if (!playingJourney) return;
     const t = setInterval(() => {
-      setCurrentSlide((s) => (s + 1) % MILESTONES.length);
+      setCurrentSlide((s) => (s + 1) % pageConfig.milestones.length);
     }, 3500);
     return () => clearInterval(t);
-  }, [playingJourney]);
+  }, [playingJourney, pageConfig.milestones.length]);
 
   useEffect(() => {
     if (blessingBoardMemories.length < 2) return;
@@ -129,12 +184,12 @@ export default function RedDotExperience() {
   }, [blessingBoardMemories.length]);
 
   const nextSlide = useCallback(
-    () => setCurrentSlide((s) => (s + 1) % MILESTONES.length),
-    []
+    () => setCurrentSlide((s) => (s + 1) % pageConfig.milestones.length),
+    [pageConfig.milestones.length]
   );
   const prevSlide = useCallback(
-    () => setCurrentSlide((s) => (s - 1 + MILESTONES.length) % MILESTONES.length),
-    []
+    () => setCurrentSlide((s) => (s - 1 + pageConfig.milestones.length) % pageConfig.milestones.length),
+    [pageConfig.milestones.length]
   );
 
   useEffect(() => {
@@ -276,15 +331,11 @@ export default function RedDotExperience() {
             </p>
 
             <h1 className="mx-auto mb-5 max-w-[11ch] text-[clamp(2.55rem,13vw,4.25rem)] font-serif leading-[0.98] sm:max-w-none md:mx-0 md:mb-8 md:text-7xl">
-              Before you meet our child,
-              <br className="hidden sm:block" />
-              enter the journey.
+              {pageConfig.heroTitle}
             </h1>
 
             <p className="mx-auto mb-7 max-w-sm text-base leading-relaxed text-zinc-300 md:mx-0 md:mb-12 md:max-w-xl md:text-xl">
-              A cinematic memory experience by Shilpi & Keshav.
-              <br className="hidden sm:block" />
-              The story of a life that began as a tiny red dot.
+              {pageConfig.heroSubtitle}
             </p>
 
             <a
@@ -310,10 +361,10 @@ export default function RedDotExperience() {
             <div className="mb-5 flex flex-col gap-4 sm:mb-6 sm:flex-row sm:items-start sm:justify-between">
               <div>
                 <p className="mb-3 text-[10px] uppercase tracking-[0.28em] text-red-300 sm:text-xs sm:tracking-[0.4em] md:mb-4">
-                  A MESSAGE FOR RED DOT
+                  {pageConfig.leaveWishLabel}
                 </p>
                 <h2 className="text-3xl font-serif leading-tight md:text-4xl">
-                  Leave a Wish
+                  {pageConfig.leaveWishTitle}
                 </h2>
               </div>
               <a
@@ -500,22 +551,20 @@ export default function RedDotExperience() {
         <div className="mx-auto max-w-6xl">
           <div className="mb-14 text-center md:mb-24">
             <p className="mb-4 text-[10px] uppercase tracking-[0.28em] text-red-300 sm:text-xs sm:tracking-[0.4em] md:mb-6">
-              THE JOURNEY OF RED DOT
+              {pageConfig.journeyLabel}
             </p>
 
             <h2 className="mb-5 text-4xl font-serif leading-tight md:mb-8 md:text-6xl">
-              Nine Months Inside Love
+              {pageConfig.journeyTitle}
             </h2>
 
             <p className="mx-auto max-w-3xl text-base leading-relaxed text-zinc-400 md:text-lg">
-              These scans were once medical reports.
-              <br className="hidden sm:block" />
-              Today, they are the first chapters of Red Dot&apos;s story.
+              {pageConfig.journeyIntro}
             </p>
           </div>
 
           <div className="space-y-20 md:space-y-32">
-            {MILESTONES.map((item, index) => (
+            {pageConfig.milestones.map((item, index) => (
               <motion.div
                 key={item.title}
                 initial={{ opacity: 0, y: 80 }}
@@ -572,8 +621,8 @@ export default function RedDotExperience() {
                   <div className="md:flex md:items-center">
                     <div className="flex w-full items-center justify-center bg-black p-3 md:w-1/2 md:p-6">
                       <img
-                        src={MILESTONES[currentSlide].image}
-                        alt={MILESTONES[currentSlide].title}
+                        src={pageConfig.milestones[currentSlide].image}
+                        alt={pageConfig.milestones[currentSlide].title}
                         className="max-h-[34vh] w-full object-contain md:max-h-[60vh]"
                         style={{ backgroundColor: "#040404" }}
                       />
@@ -585,15 +634,15 @@ export default function RedDotExperience() {
                       </p>
 
                       <h3 className="mb-3 text-2xl font-serif leading-tight md:text-4xl">
-                        {MILESTONES[currentSlide].title}
+                        {pageConfig.milestones[currentSlide].title}
                       </h3>
 
                       <p className="mb-3 text-sm italic text-red-200 md:text-base">
-                        {MILESTONES[currentSlide].subtitle}
+                        {pageConfig.milestones[currentSlide].subtitle}
                       </p>
 
                       <p className="text-sm leading-relaxed text-zinc-300 md:text-base">
-                        {MILESTONES[currentSlide].description}
+                        {pageConfig.milestones[currentSlide].description}
                       </p>
                     </div>
                   </div>
@@ -635,7 +684,7 @@ export default function RedDotExperience() {
           <div className="mb-8 flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
             <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center">
               <h3 className="text-4xl font-serif leading-tight">
-                Wishes for Red Dot
+                {pageConfig.memoryWallTitle}
               </h3>
             </div>
 
@@ -813,17 +862,15 @@ export default function RedDotExperience() {
         <div className="mx-auto mb-6 h-5 w-5 rounded-full bg-red-600 animate-pulse md:mb-8" />
 
         <h3 className="mb-5 text-3xl font-serif leading-tight md:mb-6 md:text-5xl">
-          From Red Dot to Forever
+          {pageConfig.footerTitle}
         </h3>
 
         <p className="mx-auto mb-8 max-w-2xl text-base leading-relaxed text-zinc-400 md:mb-10 md:text-lg">
-          Thank you for being part of this journey.
-          <br className="hidden sm:block" />
-          Your presence is now part of Red Dot&apos;s story.
+          {pageConfig.footerText}
         </p>
 
         <div className="text-[10px] uppercase tracking-[0.28em] text-zinc-600 sm:text-xs sm:tracking-[0.4em]">
-          Shilpi & Keshav | EDD : 22nd June 2026
+          {pageConfig.creators} | EDD : 22nd June 2026
         </div>
       </footer>
     </div>

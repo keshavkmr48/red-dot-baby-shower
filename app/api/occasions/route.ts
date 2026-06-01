@@ -1,5 +1,10 @@
 import { NextResponse } from "next/server";
 import {
+  buildTemplateConfig,
+  defaultTemplateKey,
+  occasionTemplates,
+} from "@/lib/occasion-templates";
+import {
   getSupabaseAdmin,
   listOccasions,
   normalizeDedicatedPageUrl,
@@ -25,6 +30,23 @@ export async function POST(request: Request) {
     String(body.dedicated_page_url || "")
   );
   const eventDate = body.event_date ? String(body.event_date) : null;
+  const templateKey = occasionTemplates.some(
+    (template) => template.key === body.template_key
+  )
+    ? body.template_key
+    : defaultTemplateKey;
+  const templateConfig = buildTemplateConfig(
+    body.template_config && typeof body.template_config === "object"
+      ? body.template_config
+      : {
+          subtitle: body.template_subtitle,
+          quote: body.template_quote,
+          location: body.template_location,
+          accentColor: body.template_accent_color,
+          sectionTitle: body.template_section_title,
+          closingNote: body.template_closing_note,
+        }
+  );
 
   if (!title) {
     return NextResponse.json({ error: "Occasion title is required." }, { status: 400 });
@@ -64,6 +86,8 @@ export async function POST(request: Request) {
         cover_image_url: body.cover_image_url || null,
         dedicated_page_url: dedicatedPageUrl || null,
         is_custom_page: Boolean(dedicatedPageUrl),
+        template_key: templateKey,
+        template_config: templateConfig,
         visibility: body.visibility || "draft",
       },
     ])
@@ -74,7 +98,8 @@ export async function POST(request: Request) {
     return NextResponse.json(
       {
         error: error.message,
-        hint: "Create the occasions table in Supabase before creating occasion links.",
+        hint:
+          "Create the occasions table and run the template migration before creating occasion links.",
       },
       { status: 500 }
     );
