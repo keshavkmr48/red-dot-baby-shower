@@ -1,0 +1,48 @@
+{
+  "summary": "Iteration 2 testing of Little Chapters (Family Memories) — all requested backend + frontend flows verified. Backend: 26/26 pytest tests PASS (15 from iteration 1 + 11 new). New coverage: GET /api/stats/public, /api/occasions/featured (returns 'red-dot-baby-shower'), GET /api/dashboard (401 without token / 200 with admin, returns 9 integer stat keys), GET /api/photos/pending (401/200), POST /api/albums (visibility=draft) -> PATCH to 'hidden' (clean), POST /api/occasions create QA Smoke Occasion -> PATCH to 'hidden', POST /api/contribute/baby-shower with 1x1 PNG + uploaded_by='QA Tester' -> appears in /api/photos/pending -> PATCH photo to 'rejected' (cleanup). Live DB untouched: NO hard deletes; test rows left as visibility=hidden / status=rejected. Frontend (390x800 mobile viewport): passcode 1234 logs in, Timeline shows hero, stats row, featured 'Red Dot Baby Shower' card, year group '2026', and additional cards from live Supabase. Tapping featured-card -> /occasion/red-dot-baby-shower renders with hero + description + linked baby-shower album. Albums tab shows 2-col grid; album-card-baby-shower opens detail with 8 photo tiles; tapping a photo opens /photo-viewer with '1 / 8' indicator and caption ('Soon to be a party of three.'). Profile tab shows DASHBOARD with 8 stat cards (Public albums:1, Draft albums:0, Hidden albums:2, Public occasions:2, Pending uploads:0, Approved photos:8, Guest uploads:9, Total photos:10) + CURATE section (New Occasion, New Album, Pending Uploads) + signout-button. All critical flows green. Fixed one stale iteration-1 test (TestStorageUpload.test_upload_and_cleanup payload shape — flat -> wrapped in 'photos' list per UploadBase64Request model).",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "All screens", "issues": ["Console: 'shadow*' style props deprecated (use boxShadow) — RN/Expo upstream library warning, cosmetic only.", "Console: ~5 transient 404 errors at app boot (likely font variant resources from @expo/vector-icons) — non-blocking."]}
+    ],
+    "react_native_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_little_chapters.py",
+    "/app/backend/tests/test_curation_flows.py",
+    "/app/test_reports/pytest/iteration_2_results.xml",
+    "/app/test_reports/pytest/iteration_2_full.xml"
+  ],
+  "action_items": [
+    "No functional fixes needed. All 26 backend tests pass; all critical mobile flows (passcode -> timeline hero/stats/featured/year-groups -> tap featured -> occasion detail -> Albums grid -> Baby Shower album -> photo lightbox -> Profile dashboard 8 cards + curate + signout) work end-to-end against live Supabase.",
+    "Optional minor cleanup: Suppress 'shadow*' deprecation warnings by migrating internal usages to boxShadow style where applicable (most originate from libraries — low priority).",
+    "Optional: Investigate the ~5 transient 404s at app boot to clean console output."
+  ],
+  "critical_code_review_comments": [
+    "server.py is 687 lines — close to the 700-line guideline. Consider splitting into modules: auth.py, occasions.py, albums.py, photos.py, dashboard.py, contribute.py.",
+    "fetch_approved_photos_by_album() is invoked 3+ times per /api/timeline request (full table scan on photos each time). Cache within request scope or do a single grouped query.",
+    "MongoDB client is initialized but unused by any route — dead code; safe to remove (the platform doesn't require it if Supabase is sole datastore).",
+    "supabase-py is synchronous called inside async FastAPI handlers — blocks the event loop. For higher traffic wrap calls in asyncio.to_thread() or switch to httpx directly.",
+    "POST /api/storage/upload does not verify album_id exists before inserting photo rows — could create orphan photo rows. Add a lookup or DB foreign-key constraint.",
+    "POST /api/albums and POST /api/occasions accept any string for `visibility` — should validate against {public, draft, hidden} via Pydantic Literal to prevent typos creating invisible-everywhere rows.",
+    "Slug collisions are possible: slugify on identical titles yields identical slugs, but Supabase insert may fail with unique-constraint error returned as opaque 400. Consider appending short uuid suffix or returning a clearer 409."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_curation_flows.py (new — 11 tests)",
+    "/app/backend/tests/test_little_chapters.py (fixed stale payload shape for storage upload test)",
+    "/app/test_reports/iteration_2.json (new)",
+    "/app/test_reports/pytest/iteration_2_full.xml (generated)",
+    "/app/test_reports/pytest/iteration_2_results.xml (generated)"
+  ],
+  "success_rate": {"backend": "100% (26/26)", "frontend": "100% on requested flows"},
+  "seed_data_creation": "Created and cleaned up: (a) TEST_QA_Album_<ts> with visibility='draft' -> PATCHed to 'hidden' (still exists in DB but hidden from all public lists). (b) TEST_QA_Occasion_<ts> draft -> hidden. (c) Guest photo uploaded to baby-shower album by QA Tester (1x1 PNG) -> status='rejected' (kept in DB for audit, excluded from pending list). (d) Iteration-1 storage-upload test: 1x1 PNG row was hard-deleted from photos + storage object removed (cleanup verified). No live family albums/occasions/photos were modified or deleted.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "BASE_URL=https://chapterly-mobile.preview.emergentagent.com. Passcode=1234. Live Supabase has occasions: red-dot-baby-shower (featured), test-occassion + 2 hidden QA test occasions from iteration 2; album: baby-shower (8 approved photos) + 1 hidden QA test album. There is also 1 rejected guest photo (QA Tester) in baby-shower. Passcode-screen testIDs: pin-key-0..9, pin-back-button, pin-dot-0..3, pin-error, brand-title. Tab bar uses Expo Router (tabBarTestID does NOT render as data-testid on web — use direct URL navigation /albums, /profile, etc. for Playwright). Tap targets that work: featured-card, occasion-card-<slug>, album-card-<slug>, photo-tile-<idx>, signout-button, action-pending. Dashboard stat cards do NOT have dashboard-stat-* testIDs but render correctly (8 cards visible). All 26 backend tests pass in <30s; rerun with: cd /app && EXPO_BACKEND_URL=https://chapterly-mobile.preview.emergentagent.com python -m pytest backend/tests/ -v.",
+  "rca_of_issue": "N/A — no bugs found. Only minor test-script staleness from iteration 1 (POST /api/storage/upload now requires {album_id, photos:[...]} per UploadBase64Request model, not flat). Fixed in test_little_chapters.py and reverified."
+}

@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
-import { ActivityIndicator, Dimensions, FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Dimensions, FlatList, Pressable, Share, StyleSheet, Text, View } from 'react-native';
 import { Image } from 'expo-image';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Feather } from '@expo/vector-icons';
+import * as Haptics from 'expo-haptics';
 import { router, useLocalSearchParams } from 'expo-router';
 
 import { Colors, Fonts, FontSize, Radius, Spacing } from '@/src/theme';
@@ -58,6 +59,22 @@ export default function AlbumDetailScreen() {
         <Text style={styles.title} numberOfLines={2} testID="album-title">{album?.title || ''}</Text>
         {!!album?.event_date && <Text style={styles.date}>{formatDate(album?.event_date || null)}</Text>}
         <Text style={styles.count}>{photos.length} {photos.length === 1 ? 'photo' : 'photos'}</Text>
+        {!!album?.description && <Text style={styles.albumDesc}>{album.description}</Text>}
+        {album && album.contribution_enabled !== false && (
+          <Pressable
+            style={styles.contributeBtn}
+            onPress={async () => {
+              Haptics.selectionAsync().catch(() => {});
+              const base = process.env.EXPO_PUBLIC_BACKEND_URL || '';
+              const url = `${base}/contribute/${album.slug}`;
+              try { await Share.share({ message: `Add photos to "${album.title}":\n${url}` }); } catch {}
+            }}
+            testID="share-contribute"
+          >
+            <Feather name="share-2" size={14} color={Colors.brandPrimary} />
+            <Text style={styles.contributeText}>Share guest upload link</Text>
+          </Pressable>
+        )}
       </View>
 
       {loading ? (
@@ -128,6 +145,9 @@ const styles = StyleSheet.create({
   title: { fontFamily: Fonts.display, fontSize: FontSize['3xl'], color: Colors.onSurface, lineHeight: 36 },
   date: { fontFamily: Fonts.text, color: Colors.onSurfaceSecondary, marginTop: 4 },
   count: { fontFamily: Fonts.text, color: Colors.onSurfaceTertiary, marginTop: Spacing.xs, fontSize: FontSize.sm },
+  albumDesc: { fontFamily: Fonts.text, color: Colors.onSurfaceSecondary, fontSize: FontSize.base, lineHeight: 22, marginTop: Spacing.md },
+  contributeBtn: { alignSelf: 'flex-start', flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: Spacing.md, paddingVertical: Spacing.sm, borderRadius: Radius.pill, borderWidth: 1, borderColor: Colors.brandPrimary, marginTop: Spacing.md },
+  contributeText: { color: Colors.brandPrimary, fontFamily: Fonts.textMedium, fontSize: FontSize.sm },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: Spacing.xl },
   errorText: { color: Colors.error, fontFamily: Fonts.text },
   emptyTitle: { fontFamily: Fonts.display, fontSize: FontSize.xl, color: Colors.onSurface, marginTop: Spacing.md },

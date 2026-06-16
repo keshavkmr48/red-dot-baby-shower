@@ -143,9 +143,11 @@ class TestStorageUpload:
     def test_requires_admin(self):
         body = {
             "album_id": "00000000-0000-0000-0000-000000000000",
-            "filename": "test.png",
-            "content_type": "image/png",
-            "data_base64": TINY_PNG_B64,
+            "photos": [{
+                "filename": "test.png",
+                "content_type": "image/png",
+                "data_base64": TINY_PNG_B64,
+            }],
         }
         r = requests.post(f"{BASE_URL}/api/storage/upload", json=body, timeout=15)
         assert r.status_code == 401
@@ -158,10 +160,12 @@ class TestStorageUpload:
 
         body = {
             "album_id": album_id,
-            "filename": "TEST_pytest_tiny.png",
-            "content_type": "image/png",
-            "data_base64": TINY_PNG_B64,
-            "caption": "TEST_pytest_upload_to_be_deleted",
+            "photos": [{
+                "filename": "TEST_pytest_tiny.png",
+                "content_type": "image/png",
+                "data_base64": TINY_PNG_B64,
+                "caption": "TEST_pytest_upload_to_be_deleted",
+            }],
         }
         up = requests.post(
             f"{BASE_URL}/api/storage/upload",
@@ -170,7 +174,9 @@ class TestStorageUpload:
             timeout=30,
         )
         assert up.status_code == 200, up.text
-        photo = up.json()
+        results = up.json()
+        assert isinstance(results, list) and len(results) == 1
+        photo = results[0]
         assert photo.get('image_url', '').startswith('http')
         assert photo.get('status') == 'approved'
         photo_id = photo['id']

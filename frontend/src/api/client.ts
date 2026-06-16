@@ -17,10 +17,7 @@ export async function api<T = any>(path: string, opts: ApiOptions = {}): Promise
   });
   if (!res.ok) {
     let detail = res.statusText;
-    try {
-      const j = await res.json();
-      detail = j.detail || detail;
-    } catch {}
+    try { const j = await res.json(); detail = j.detail || detail; } catch {}
     throw new Error(detail);
   }
   return res.json() as Promise<T>;
@@ -36,6 +33,7 @@ export type Occasion = {
   description: string | null;
   cover_image_url: string | null;
   dedicated_page_url: string | null;
+  visibility?: 'draft' | 'public' | 'hidden';
 };
 
 export type Album = {
@@ -47,6 +45,8 @@ export type Album = {
   event_date: string | null;
   description: string | null;
   cover_photo_url: string | null;
+  visibility?: 'draft' | 'public' | 'hidden';
+  contribution_enabled?: boolean;
   photo_count?: number;
 };
 
@@ -56,15 +56,38 @@ export type Photo = {
   image_url: string;
   caption: string | null;
   display_order: number | null;
+  uploaded_by?: string | null;
+  status?: 'pending' | 'approved' | 'rejected';
+  source?: 'admin' | 'guest';
+  album_title?: string | null;
+  album_slug?: string | null;
 };
 
 export type Category = { id: string; name: string; slug: string };
 
 export type TimelineGroup = {
   year: string;
-  items: Array<
-    Occasion & { type: 'occasion' | 'album' }
-  >;
+  items: Array<Occasion & { type: 'occasion' | 'album'; is_featured?: boolean }>;
+};
+
+export type DashboardStats = {
+  public_albums: number;
+  draft_albums: number;
+  hidden_albums: number;
+  public_occasions: number;
+  draft_occasions: number;
+  pending_photos: number;
+  approved_photos: number;
+  total_photos: number;
+  guest_photos: number;
+};
+
+export type UploadPhotoInput = {
+  filename: string;
+  content_type: string;
+  data_base64: string;
+  caption?: string;
+  is_cover?: boolean;
 };
 
 export const Memories = {
@@ -72,14 +95,35 @@ export const Memories = {
     api<{ token: string; is_admin: boolean }>('/auth/passcode', { method: 'POST', body: { passcode } }),
   timeline: () => api<TimelineGroup[]>('/timeline'),
   categories: () => api<Category[]>('/categories'),
-  occasions: (category?: string) =>
-    api<Occasion[]>(`/occasions${category && category !== 'all' ? `?category=${encodeURIComponent(category)}` : ''}`),
+  createCategory: (name: string, token: string) =>
+    api<Category>('/categories', { method: 'POST', body: { name }, token }),
+  publicStats: () => api<{ occasions: number; albums: number }>('/stats/public'),
+  dashboard: (token: string) => api<DashboardStats>('/dashboard', { token }),
+
+  featuredOccasion: () => api<Occasion | null>('/occasions/featured'),
+  occasions: (category?: string, includeDrafts?: boolean) =>
+    api<Occasion[]>(`/occasions${category && category !== 'all' ? `?category=${encodeURIComponent(category)}` : ''}${includeDrafts ? `${(category && category !== 'all') ? '&' : '?'}include_drafts=true` : ''}`),
   occasion: (slug: string) => api<{ occasion: Occasion; albums: Album[] }>(`/occasions/${slug}`),
-  albums: (category?: string) =>
-    api<Album[]>(`/albums${category && category !== 'all' ? `?category=${encodeURIComponent(category)}` : ''}`),
+  createOccasion: (payload: Partial<Occasion>, token: string) =>
+    api<Occasion>('/occasions', { method: 'POST', body: payload, token }),
+  patchOccasion: (id: string, body: Partial<Occasion>, token: string) =>
+    api<Occasion>(`/occasions/${id}`, { method: 'PATCH', body, token }),
+
+  albums: (category?: string, includeDrafts?: boolean) =>
+    api<Album[]>(`/albums${category && category !== 'all' ? `?category=${encodeURIComponent(category)}` : ''}${includeDrafts ? `${(category && category !== 'all') ? '&' : '?'}include_drafts=true` : ''}`),
   album: (slug: string) => api<{ album: Album; photos: Photo[] }>(`/albums/${slug}`),
-  uploadPhoto: (
-    payload: { album_id: string; filename: string; content_type: string; data_base64: string; caption?: string },
-    token: string
-  ) => api('/storage/upload', { method: 'POST', body: payload, token }),
+  createAlbum: (payload: Partial<Album>, token: string) =>
+    api<Album>('/albums', { method: 'POST', body: payload, token }),
+  patchAlbum: (id: string, body: Partial<Album>, token: string) =>
+    api<Album>(`/albums/${id}`, { method: 'PATCH', body, token }),
+
+  uploadPhotos: (album_id: string, photos: UploadPhotoInput[], token: string) =>
+    api<Photo[]>('/storage/upload', { method: 'POST', body: { album_id, photos }, token }),
+  pendingPhotos: (token: string) => api<Photo[]>('/photos/pending', { token }),
+  reviewPhoto: (id: string, status: 'approved' | 'rejected', token: string) =>
+    api<Photo>(`/photos/${id}`, { method: 'PATCH', body: { status }, token }),
+  deletePhoto: (id: string, token: string) =>
+    api<{ ok: true }>(`/photos/${id}`, { method: 'DELETE', token }),
+  contribute: (album_slug: string, photos: UploadPhotoInput[], uploaded_by?: string) =>
+    api<Photo[]>(`/contribute/${album_slug}`, { method: 'POST', body: { photos, uploaded_by } }),
 };
