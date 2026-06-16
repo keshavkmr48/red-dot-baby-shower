@@ -1,0 +1,42 @@
+{
+  "summary": "End-to-end testing of Little Chapters (Family Memories) Expo + FastAPI app. Backend: 15/15 pytest tests PASS across auth, categories, occasions (incl. Baby Shower filter + red-dot-baby-shower detail), albums (incl. baby-shower detail + photo_count), timeline (year-grouped), and storage upload (admin-gated + tiny PNG upload to event-photos + insert into photos; cleanup verified - photo row & storage object deleted after test, so user's live DB stays clean). Frontend: passcode UI with 4 dots + numeric keypad works; wrong code shows 'Incorrect passcode' shake/clear; correct 1234 navigates to tabs. Timeline tab shows '2026' year header with multiple cards from live Supabase data. Occasions tab shows sticky chip row; Baby Shower chip filters to only 'Red Dot Baby Shower'. Albums tab shows 2-column grid; tapping album-card-baby-shower opens album detail with 8 photo tiles. Tapping a photo tile opens swipeable full-screen viewer at /photo-viewer with caption '1 / 8' indicator + caption text. Profile tab shows 'Family Admin' status and signout-button returns to passcode screen. NOTE: tab testIDs (tab-timeline/tab-occasions/tab-albums/tab-profile) DO NOT propagate to DOM via Expo Router's tabBarTestID prop on web build - tabs work functionally but are not queryable via data-testid. All other requested testIDs (pin-*, occasions-chip-*, occasion-card-*, album-card-*, photo-tile-*, signout-button, brand-title, pin-error) are present and working.",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "(tabs)/_layout.tsx", "issue": "tabBarTestID prop does not propagate to DOM on Expo web. Querying [data-testid=\"tab-timeline\"] etc. returns 0 elements. Tabs ARE clickable via role=\"tab\" + label text, but the explicit testIDs required by the spec are missing on web. On native iOS/Android tabBarTestID does work, so this affects web-based Playwright tests primarily.", "testID": "tab-timeline/tab-occasions/tab-albums/tab-profile", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Console", "issues": ["Multiple 404 errors loading resources at app start (likely font/icon variants from @expo/vector-icons or Google Fonts) - non-blocking but pollutes console.", "Deprecation warnings: 'shadow*' style props deprecated (use boxShadow) and 'props.pointerEvents is deprecated' - originate from RN/Expo libraries, cosmetic only."]}
+    ],
+    "react_native_issues": []
+  },
+  "test_report_links": ["/app/backend/tests/test_little_chapters.py", "/app/test_reports/pytest/pytest_results.xml"],
+  "action_items": [
+    "Optional: For web-based automated tests to use stable tab selectors, wrap each Tabs.Screen icon in a parent View with testID, or rely on role=\"tab\" + label. tabBarTestID is a known no-op on Expo Router web - this is upstream behavior, not a bug in app code.",
+    "Optional: Investigate 404 resource fetches at boot (likely a missing icon font variant URL) to clean up the console.",
+    "No functional fixes required - all 15 backend tests pass, all critical user flows (passcode -> tabs -> occasions filter -> album -> photo viewer -> profile -> signout) work end-to-end against live Supabase data."
+  ],
+  "critical_code_review_comments": [
+    "server.py is 447 lines - acceptable but starting to warrant splitting routes into modules (auth, occasions, albums, photos, timeline) if more endpoints are added.",
+    "fetch_approved_photos_by_album() is invoked 3+ times per timeline/occasions request - consider caching within request scope or doing a single join, especially as photo count grows.",
+    "MongoDB client is initialized but never used in routes - dead code path; consider removing or wiring up.",
+    "supabase-py is synchronous and called inside async FastAPI handlers - blocks the event loop. For higher traffic consider running supabase calls via asyncio.to_thread or use httpx directly. Currently fine for low traffic.",
+    "Storage upload endpoint accepts arbitrary album_id without verifying the album exists - could create orphan photo rows pointing to non-existent albums.",
+    "JWT does not have a refresh mechanism; on token expiry user is silently logged out. Acceptable for a passcode-only family app."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_little_chapters.py (new)",
+    "/app/test_reports/pytest/pytest_results.xml (generated)",
+    "/app/test_reports/iteration_1.json (new)"
+  ],
+  "success_rate": {"backend": "100% (15/15)", "frontend": "~95% (all flows work; only the four tab-* testIDs are not queryable on web)"},
+  "seed_data_creation": "Backend test_upload_and_cleanup uploaded a 1x1 PNG to bucket=event-photos under albums/<baby-shower-id>/, inserted a photos row with caption 'TEST_pytest_upload_to_be_deleted', then DELETED both the photos row (via Supabase REST + service role) and the storage object. Verified successful cleanup - user's live database is unchanged.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Use BASE_URL=https://chapterly-mobile.preview.emergentagent.com. Passcode=1234. Live Supabase has occasions: red-dot-baby-shower, test-occassion; album: baby-shower with 8 approved photos. Tab clicks on web must use role=\"tab\" + uppercase label text ('TIMELINE'/'OCCASIONS'/'ALBUMS'/'PROFILE') because tabBarTestID does not render as data-testid on Expo web. All other testIDs work as documented.",
+  "rca_of_issue": "Tab testID missing on web: Expo Router maps Tabs.Screen.options.tabBarTestID -> React Navigation tabBarButtonTestID, which is honored on native (iOS/Android) but the web implementation in @react-navigation/bottom-tabs renders the tab as an <a role='tab'> without forwarding the testID prop into a data-testid attribute. This is a known limitation; not fixable in app code without monkey-patching."
+}
