@@ -1,0 +1,196 @@
+{
+  "app_name": "Little Chapters",
+  "personality": "3 Editorial Mobile LIGHT",
+  "personality_one_liner": "A soothing, cinematic digital scrapbook built on warm paper tones, elegant serif typography, and generous breathing room.",
+  "color": {
+    "surface": "#FDFBF7",
+    "onSurface": "#2C2A26",
+    "surfaceSecondary": "#F5F2EB",
+    "onSurfaceSecondary": "#4A4741",
+    "surfaceTertiary": "#EDE8DF",
+    "onSurfaceTertiary": "#5A5750",
+    "surfaceInverse": "#2C2A26",
+    "onSurfaceInverse": "#FDFBF7",
+    "brand": "#A65C47",
+    "brandPrimary": "#A65C47",
+    "onBrandPrimary": "#FFFFFF",
+    "brandSecondary": "#D88B77",
+    "onBrandSecondary": "#2C2A26",
+    "brandTertiary": "#F2D8D0",
+    "onBrandTertiary": "#5C3124",
+    "success": "#4A6B53",
+    "onSuccess": "#FFFFFF",
+    "warning": "#C98A44",
+    "onWarning": "#FFFFFF",
+    "error": "#9E4747",
+    "onError": "#FFFFFF",
+    "info": "#476A8A",
+    "onInfo": "#FFFFFF",
+    "border": "#E6E2D8",
+    "borderStrong": "#C2BDB0",
+    "divider": "#E6E2D8"
+  },
+  "typography": {
+    "displayFontFamily": "Playfair Display",
+    "textFontFamily": "DM Sans",
+    "scale": {
+      "sm": 12,
+      "base": 14,
+      "lg": 16,
+      "xl": 20,
+      "2xl": 24
+    }
+  },
+  "spacing": {
+    "rule": "Use magazine-like spacing rhythms. Generous vertical breathing room. Let typography and whitespace carry the personality.",
+    "xs": 4,
+    "sm": 8,
+    "md": 12,
+    "lg": 16,
+    "xl": 24,
+    "2xl": 32,
+    "3xl": 48
+  },
+  "radius_tokens": {
+    "sm": 2,
+    "md": 6,
+    "lg": 12,
+    "pill": 999
+  },
+  "shadow_tier": "0",
+  "navigation": "bottom_tabs",
+  "icon_set": "Feather",
+  "glassmorphism": {
+    "enabled": false,
+    "do's": [],
+    "dont's": [
+      "Do not use glass or blur effects. Editorial mobile relies on solid paper tones, borders, and whitespace."
+    ]
+  },
+  "platform_libraries": {
+    "glass": {
+      "ios": "solid surfaceSecondary",
+      "android": "solid surfaceSecondary",
+      "low_end_android_fallback": "solid surfaceSecondary"
+    },
+    "image": "expo-image",
+    "blur": "expo-blur",
+    "bottom_sheet": "@gorhom/bottom-sheet",
+    "animation": "react-native-reanimated",
+    "gesture": "react-native-gesture-handler"
+  },
+  "screens": [
+    {
+      "name": "Onboarding/Passcode",
+      "purpose": "Simple 4-digit pin gate to access the private family memories.",
+      "states": {
+        "loading": "Centered soft fade spinner.",
+        "empty": "N/A",
+        "error": "Shake animation on dots, soft red 'Incorrect passcode' message below."
+      },
+      "layout": "Centered layout with an elegant serif title, minimal 4-dot indicator, and a widely spaced numeric keypad (no heavy borders or background on keys)."
+    },
+    {
+      "name": "Home / Life Timeline",
+      "purpose": "A chronological feed of memories grouped by year, serving as the core storytelling view.",
+      "states": {
+        "loading": "Skeleton frames of varying heights with soft opacity pulses.",
+        "empty": "A beautiful travel landscape photo, an elegant 'No chapters yet' message, and an 'Add Memory' CTA.",
+        "error": "Warm terracotta error text with a 'Retry' button."
+      },
+      "layout": "Vertical chronology. Use generous whitespace. Year headers in large display serif. Memory entries as edge-to-edge or softly padded cards with a large hero image, occasion title in serif, small date/metadata in sans, and a short text preview. Top of the screen features a sticky filter row or minimal header."
+    },
+    {
+      "name": "Occasions",
+      "purpose": "A browsable list of categorized life events (e.g., Birthday, Baby Shower, Travel).",
+      "states": {
+        "loading": "Skeleton grid.",
+        "empty": "Illustration or minimal icon with 'No occasions found'.",
+        "error": "Error text with 'Retry' button."
+      },
+      "layout": "Sticky horizontal scrollable chip row for category filters at the top. Below, a masonry or spacious 1-column layout of large cards, each featuring a cover image, serif title, and date. Text sits cleanly below the image to maintain an editorial feel."
+    },
+    {
+      "name": "Occasion Detail",
+      "purpose": "A rich editorial view of a specific event and its associated albums.",
+      "states": {
+        "loading": "Skeleton cover image and text blocks.",
+        "empty": "N/A",
+        "error": "Standard error layout."
+      },
+      "layout": "Large hero cover image with a gradient-to-dark scrim (top->bottom) overlaid with a large serif occasion title and date at the bottom. Below the hero, generous padding for a descriptive text block (serif or highly readable sans), followed by a grid of linked albums."
+    },
+    {
+      "name": "Albums",
+      "purpose": "Index of all photo albums, filterable by category chips.",
+      "states": {
+        "loading": "Skeleton album squares.",
+        "empty": "A clean empty state asking to create an album.",
+        "error": "Standard error layout."
+      },
+      "layout": "Similar to Occasions, but utilizing a 2-column grid of square or 4:5 aspect ratio cards with image covers, title, and photo count metadata. Filter chips sticky at top."
+    },
+    {
+      "name": "Album Detail",
+      "purpose": "A grid view of photos within a specific album.",
+      "states": {
+        "loading": "Skeleton grid.",
+        "empty": "Empty state asking to upload photos.",
+        "error": "Standard error layout."
+      },
+      "layout": "Minimal header with the Album Title (serif). A dense but cleanly bordered photo grid. Tapping a photo opens the Photo Viewer."
+    },
+    {
+      "name": "Photo Viewer",
+      "purpose": "Full-screen immersive view for a single photo with its caption.",
+      "states": {
+        "loading": "Low-res thumbnail blur.",
+        "empty": "N/A",
+        "error": "Error loading image."
+      },
+      "layout": "Black or deep inverse surface background. Full-screen swipeable lightbox. Caption text sits at the bottom, overlaid with a subtle dark scrim for readability. Top header provides a back button and minimal actions."
+    },
+    {
+      "name": "Profile / Settings",
+      "purpose": "Admin controls, app info, and logout.",
+      "states": {
+        "loading": "N/A",
+        "empty": "N/A",
+        "error": "N/A"
+      },
+      "layout": "Simple list layout. Generous padding, no heavy dividers, muted secondary text for metadata. Logout as a brand-tinted or muted button at the bottom."
+    }
+  ],
+  "images": {
+    "hero_candid": {
+      "url": "https://images.unsplash.com/photo-1557446772-0985ac892643?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMjh8MHwxfHNlYXJjaHwzfHxmYW1pbHklMjBjYW5kaWQlMjBtb21lbnR8ZW58MHx8fHwxNzgxNjQ1MDgzfDA&ixlib=rb-4.1.0&q=85",
+      "alt": "Father carrying a little girl in a sunlit field"
+    },
+    "baby_portrait": {
+      "url": "https://images.unsplash.com/photo-1584277899644-95e4e1273719?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2ODl8MHwxfHNlYXJjaHwyfHxjdXRlJTIwYmFieSUyMHBvcnRyYWl0JTIwc29mdCUyMGxpZ2h0aW5nfGVufDB8fHx8MTc4MTY0NTA4Mnww&ixlib=rb-4.1.0&q=85",
+      "alt": "Soft portrait of a child"
+    },
+    "travel_landscape": {
+      "url": "https://images.unsplash.com/photo-1712517338015-310a3ef1152e?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzl8MHwxfHNlYXJjaHwzfHxhZXN0aGV0aWMlMjB0cmF2ZWwlMjBwaG90b2dyYXBoeSUyMGZpbG18ZW58MHx8fHwxNzgxNjQ1MDgzfDA&ixlib=rb-4.1.0&q=85",
+      "alt": "Aesthetic black and white photo of a road and trees"
+    }
+  },
+  "instructions_to_main_agent": [
+    "Follow the 'Editorial Mobile LIGHT' personality strictly. Use solid warm paper tones, elegant serif typography, and generous breathing room.",
+    "Do NOT use glassmorphism or blur effects. Stick to solid 'surfaceSecondary' and 'border' lines for separation.",
+    "Use 'Playfair Display' for large headings and 'DM Sans' for body and metadata to maintain high readability.",
+    "Implement the 'Life Timeline' with a strong vertical chronology layout. Large year headers (serif) and image-led memory cards.",
+    "For the bottom navigation, use 4 tabs: Timeline, Occasions, Albums, Profile.",
+    "For images with text overlays (like Occasion Detail hero), apply a strict vertical linear gradient scrim (transparent to >=70% surfaceInverse) to ensure text contrast.",
+    "Use the provided Unsplash images as placeholders for timeline memories, occasion covers, and empty states.",
+    "Adhere rigidly to the color palette avoiding all AI-typical blues and purples. Use the defined warm ochre/terracotta brand accents."
+  ],
+  "haptics": {
+    "tab_press": "light",
+    "chip_select": "light",
+    "photo_swipe": "selection",
+    "passcode_entry": "medium",
+    "error_shake": "heavy",
+    "button_press": "medium"
+  }
+}
