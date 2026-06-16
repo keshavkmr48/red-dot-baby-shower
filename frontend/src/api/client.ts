@@ -128,4 +128,17 @@ export const Memories = {
     api<{ ok: true }>(`/photos/${id}`, { method: 'DELETE', token }),
   contribute: (album_slug: string, photos: UploadPhotoInput[], uploaded_by?: string) =>
     api<Photo[]>(`/contribute/${album_slug}`, { method: 'POST', body: { photos, uploaded_by } }),
+  uploadImage: (
+    payload: { filename: string; content_type: string; data_base64: string; folder?: string },
+    token: string
+  ) => api<{ url: string }>('/upload', { method: 'POST', body: payload, token }),
+  listWishes: (occasion_id: string) =>
+    api<Array<{ id: string; name: string; message: string; created_at: string }>>(`/wishes/${occasion_id}`),
+  createWish: (occasion_id: string, name: string, message: string) =>
+    api<{ id: string; name: string; message: string; created_at: string }>(`/wishes/${occasion_id}`, {
+      method: 'POST',
+      body: { name, message },
+    }),
+  deleteWish: (wish_id: string, token: string) =>
+    api<{ ok: true }>(`/wishes/${wish_id}`, { method: 'DELETE', token }),
 };

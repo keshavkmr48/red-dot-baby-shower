@@ -4,17 +4,21 @@ import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Feather } from '@expo/vector-icons';
+import * as Haptics from 'expo-haptics';
 import { router, useLocalSearchParams } from 'expo-router';
 
 import { Colors, Fonts, FontSize, Spacing } from '@/src/theme';
 import { Memories, Photo } from '@/src/api/client';
+import { useAuth } from '@/src/auth/auth-context';
 
 const { width: W, height: H } = Dimensions.get('window');
 
 export default function PhotoViewer() {
   const { albumSlug, index } = useLocalSearchParams<{ albumSlug: string; index?: string }>();
+  const { token, isAdmin } = useAuth();
   const [photos, setPhotos] = useState<Photo[]>([]);
   const [currentIndex, setCurrentIndex] = useState(Number(index) || 0);
+  const [deleting, setDeleting] = useState(false);
   const ref = useRef<FlatList<Photo>>(null);
 
   useEffect(() => {
@@ -72,7 +76,32 @@ export default function PhotoViewer() {
           <Feather name="x" size={22} color="#fff" />
         </Pressable>
         <Text style={styles.counter}>{photos.length ? `${currentIndex + 1} / ${photos.length}` : ''}</Text>
-        <View style={{ width: 40 }} />
+        {isAdmin && cur ? (
+          <Pressable
+            onPress={async () => {
+              if (!token || !cur || deleting) return;
+              Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy).catch(() => {});
+              setDeleting(true);
+              try {
+                await Memories.deletePhoto(cur.id, token);
+                const newPhotos = photos.filter((p) => p.id !== cur.id);
+                setPhotos(newPhotos);
+                if (newPhotos.length === 0) {
+                  router.back();
+                } else {
+                  setCurrentIndex((i) => Math.min(i, newPhotos.length - 1));
+                }
+                Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
+              } catch {
+                Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error).catch(() => {});
+              } finally { setDeleting(false); }
+            }}
+            style={styles.backBtn}
+            testID="photo-delete"
+          >
+            <Feather name="trash-2" size={20} color={deleting ? '#aaa' : '#fff'} />
+          </Pressable>
+        ) : <View style={{ width: 40 }} />}
       </SafeAreaView>
       {!!cur?.caption && (
         <LinearGradient

@@ -9,6 +9,7 @@ import { Colors, Fonts, FontSize, Radius, Spacing } from '@/src/theme';
 import { Category, Memories } from '@/src/api/client';
 import { useAuth } from '@/src/auth/auth-context';
 import { getTemplate, templates, TemplateKey } from '@/src/templates';
+import HeroImagePicker from '@/src/components/hero-image-picker';
 import { Chips, Field } from './create-album';
 
 export default function CreateOccasionScreen() {
@@ -87,8 +88,8 @@ export default function CreateOccasionScreen() {
           <Field label="EVENT DATE">
             <TextInput value={eventDate} onChangeText={setEventDate} placeholder="YYYY-MM-DD" placeholderTextColor={Colors.onSurfaceTertiary} style={styles.input} testID="occ-date-input" />
           </Field>
-          <Field label="COVER IMAGE URL (OPTIONAL)">
-            <TextInput value={coverImageUrl} onChangeText={setCoverImageUrl} placeholder="https://…" autoCapitalize="none" placeholderTextColor={Colors.onSurfaceTertiary} style={styles.input} testID="occ-cover-input" />
+          <Field label="COVER IMAGE">
+            <HeroImagePicker value={coverImageUrl} onChange={setCoverImageUrl} token={token} folder="occasions" label="Hero / cover image" />
           </Field>
           <Field label="VISIBILITY">
             <Chips items={[

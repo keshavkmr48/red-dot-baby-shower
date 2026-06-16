@@ -71,6 +71,18 @@ class ContributeRequest(BaseModel):
     photos: List[UploadBase64Photo]
 
 
+class GenericUpload(BaseModel):
+    filename: str
+    content_type: str
+    data_base64: str
+    folder: Optional[str] = 'occasions'
+
+
+class WishCreate(BaseModel):
+    name: str
+    message: str
+
+
 class AlbumCreate(BaseModel):
     title: str
     category: Optional[str] = None
@@ -668,6 +680,66 @@ async def contribute_photos(album_slug: str, body: ContributeRequest):
     except Exception as e:
         logging.exception(f"contribute_photos failed: {e}")
         raise HTTPException(status_code=500, detail=str(e))
+
+
+@api_router.post("/upload")
+async def upload_generic_image(body: GenericUpload, _admin=Depends(require_admin)):
+    """Admin: upload a single image (e.g. occasion cover) to Supabase storage and return public URL."""
+    try:
+        try:
+            file_bytes = base64.b64decode(body.data_base64)
+        except Exception:
+            raise HTTPException(status_code=400, detail="Invalid base64 data")
+        folder = (body.folder or 'occasions').strip('/') or 'occasions'
+        safe_name = body.filename.replace('/', '_').replace(' ', '_') or 'image.jpg'
+        path = f"{folder}/{int(datetime.now(timezone.utc).timestamp() * 1000)}-{uuid.uuid4().hex[:6]}-{safe_name}"
+        supabase.storage.from_(STORAGE_BUCKET).upload(
+            path=path,
+            file=file_bytes,
+            file_options={"content-type": body.content_type, "upsert": "true"},
+        )
+        return {"url": public_storage_url(STORAGE_BUCKET, path)}
+    except HTTPException:
+        raise
+    except Exception as e:
+        logging.exception(f"upload_generic_image failed: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@api_router.get("/wishes/{occasion_id}")
+async def list_wishes(occasion_id: str):
+    try:
+        cursor = db.wishes.find({"occasion_id": occasion_id}, {"_id": 0}).sort("created_at", -1)
+        return [w async for w in cursor]
+    except Exception as e:
+        logging.exception(f"list_wishes failed: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@api_router.post("/wishes/{occasion_id}")
+async def create_wish(occasion_id: str, body: WishCreate):
+    name = body.name.strip()
+    message = body.message.strip()
+    if not name or not message:
+        raise HTTPException(status_code=400, detail="Name and message are required")
+    if len(name) > 60 or len(message) > 600:
+        raise HTTPException(status_code=400, detail="Wish is too long")
+    doc = {
+        "id": str(uuid.uuid4()),
+        "occasion_id": occasion_id,
+        "name": name,
+        "message": message,
+        "created_at": datetime.now(timezone.utc).isoformat(),
+    }
+    await db.wishes.insert_one(doc)
+    return {k: v for k, v in doc.items() if k != "_id"}
+
+
+@api_router.delete("/wishes/{wish_id}")
+async def delete_wish(wish_id: str, _admin=Depends(require_admin)):
+    await db.wishes.delete_one({"id": wish_id})
+    return {"ok": True}
+
 
 
 # Include router

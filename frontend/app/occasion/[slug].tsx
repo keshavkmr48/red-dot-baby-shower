@@ -1,14 +1,16 @@
 import { useEffect, useState } from 'react';
-import { ActivityIndicator, Dimensions, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Dimensions, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Feather } from '@expo/vector-icons';
+import * as Haptics from 'expo-haptics';
 import { router, useLocalSearchParams } from 'expo-router';
 
 import { Colors, Fonts, FontSize, Radius, Spacing } from '@/src/theme';
 import { Album, Memories, Occasion } from '@/src/api/client';
 import { getTemplate, TemplateKey } from '@/src/templates';
+import { useAuth } from '@/src/auth/auth-context';
 
 const FALLBACK_IMG = 'https://images.unsplash.com/photo-1557446772-0985ac892643?crop=entropy&cs=srgb&fm=jpg&w=1200&q=80';
 const W = Dimensions.get('window').width;
@@ -20,6 +22,7 @@ function formatDate(d: string | null) {
 
 export default function OccasionDetailScreen() {
   const { slug } = useLocalSearchParams<{ slug: string }>();
+  const { isAdmin } = useAuth();
   const [occ, setOcc] = useState<Occasion | null>(null);
   const [albums, setAlbums] = useState<Album[]>([]);
   const [loading, setLoading] = useState(true);
@@ -57,10 +60,22 @@ export default function OccasionDetailScreen() {
   return (
     <View style={styles.screen} testID="occasion-detail-screen">
       <ScrollView contentContainerStyle={{ paddingBottom: Spacing.xxxl }}>
-        {/* Template badge */}
-        <View style={[styles.tmplBadge, { backgroundColor: accent + '22', borderColor: accent }]}>
-          <View style={[styles.tmplDot, { backgroundColor: accent }]} />
-          <Text style={[styles.tmplLabel, { color: accent }]}>{tmpl.name.toUpperCase()}</Text>
+        {/* Template badge + admin edit */}
+        <View style={styles.topRow}>
+          <View style={[styles.tmplBadge, { backgroundColor: accent + '22', borderColor: accent }]}>
+            <View style={[styles.tmplDot, { backgroundColor: accent }]} />
+            <Text style={[styles.tmplLabel, { color: accent }]}>{tmpl.name.toUpperCase()}</Text>
+          </View>
+          {isAdmin && (
+            <Pressable
+              onPress={() => router.push(`/edit-occasion/${occ.slug}`)}
+              style={[styles.editBtn, { borderColor: accent }]}
+              testID="edit-occasion-btn"
+            >
+              <Feather name="edit-2" size={12} color={accent} />
+              <Text style={[styles.editText, { color: accent }]}>Edit</Text>
+            </Pressable>
+          )}
         </View>
 
         {/* Hero */}
@@ -68,6 +83,12 @@ export default function OccasionDetailScreen() {
 
         {/* Template body */}
         <TemplateBody occ={occ} accent={accent} cfg={cfg} tmplKey={tmpl.key as TemplateKey} />
+
+        {/* Milestones (if cfg.milestonesJson present) */}
+        <Milestones cfg={cfg} accent={accent} />
+
+        {/* Wishes for red-dot-journey */}
+        {tmpl.key === 'red-dot-journey' && <WishesSection occasionId={occ.id} accent={accent} cfg={cfg} />}
 
         {/* Albums */}
         <View style={styles.section}>
@@ -263,13 +284,139 @@ function Tag({ icon, label, color }: { icon: any; label: string; color: string }
   );
 }
 
+function Milestones({ cfg, accent }: { cfg: Record<string, string>; accent: string }) {
+  const raw = cfg.milestonesJson;
+  if (!raw) return null;
+  let items: Array<{ title?: string; subtitle?: string; description?: string; image?: string }> = [];
+  try { items = JSON.parse(raw); } catch { return null; }
+  if (!Array.isArray(items) || items.length === 0) return null;
+  return (
+    <View style={styles.body}>
+      <View style={[styles.accentLine, { backgroundColor: accent }]} />
+      <Text style={[styles.sectionLabel, { color: accent }]}>MILESTONES</Text>
+      {items.map((m, i) => (
+        <View key={i} style={styles.milestone}>
+          {!!m.image && <Image source={{ uri: m.image }} style={styles.milestoneImg} contentFit="cover" />}
+          <View style={{ flex: 1 }}>
+            {!!m.title && <Text style={styles.milestoneTitle}>{m.title}</Text>}
+            {!!m.subtitle && <Text style={[styles.milestoneSubtitle, { color: accent }]}>{m.subtitle}</Text>}
+            {!!m.description && <Text style={styles.bodyText}>{m.description}</Text>}
+          </View>
+        </View>
+      ))}
+    </View>
+  );
+}
+
+function WishesSection({ occasionId, accent, cfg }: { occasionId: string; accent: string; cfg: Record<string, string> }) {
+  const { isAdmin, token } = useAuth();
+  const [wishes, setWishes] = useState<Array<{ id: string; name: string; message: string; created_at: string }>>([]);
+  const [name, setName] = useState('');
+  const [message, setMessage] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const load = async () => {
+    try { setWishes(await Memories.listWishes(occasionId)); } catch {}
+  };
+  useEffect(() => { load(); /* eslint-disable-next-line */ }, [occasionId]);
+
+  const submit = async () => {
+    if (!name.trim() || !message.trim()) { setError('Add your name and a wish'); return; }
+    setSubmitting(true); setError(null);
+    try {
+      await Memories.createWish(occasionId, name.trim(), message.trim());
+      setName(''); setMessage('');
+      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
+      await load();
+    } catch (e: any) {
+      setError(e?.message || 'Could not send wish');
+      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error).catch(() => {});
+    } finally { setSubmitting(false); }
+  };
+
+  const remove = async (id: string) => {
+    if (!token) return;
+    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium).catch(() => {});
+    try { await Memories.deleteWish(id, token); setWishes((w) => w.filter((x) => x.id !== id)); } catch {}
+  };
+
+  return (
+    <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+      <View style={styles.body}>
+        <View style={[styles.accentLine, { backgroundColor: accent }]} />
+        <Text style={[styles.sectionLabel, { color: accent }]}>{(cfg.leaveWishLabel || 'A MESSAGE FOR THIS OCCASION').toUpperCase()}</Text>
+        <Text style={styles.sectionTitle}>{cfg.leaveWishTitle || 'Leave a Wish'}</Text>
+        <Text style={styles.bodyText}>Send a blessing or memory. It joins the memory wall below.</Text>
+
+        <View style={[styles.wishCard, { borderColor: accent + '55' }]}>
+          <TextInput value={name} onChangeText={setName} placeholder="Your name" placeholderTextColor={Colors.onSurfaceTertiary} style={styles.wishInput} testID="wish-name" />
+          <TextInput
+            value={message} onChangeText={setMessage}
+            placeholder="Write your wish or memory…"
+            placeholderTextColor={Colors.onSurfaceTertiary}
+            multiline
+            style={[styles.wishInput, { minHeight: 80, textAlignVertical: 'top' }]}
+            testID="wish-message"
+          />
+          {error ? <Text style={{ color: Colors.error, fontFamily: Fonts.text, marginBottom: 4 }}>{error}</Text> : null}
+          <Pressable
+            onPress={submit}
+            disabled={submitting}
+            style={({ pressed }) => [styles.wishBtn, { backgroundColor: accent }, submitting && { opacity: 0.6 }, pressed && { opacity: 0.8 }]}
+            testID="wish-submit"
+          >
+            <Text style={styles.wishBtnText}>{submitting ? 'Sending…' : 'Send Wish'}</Text>
+          </Pressable>
+        </View>
+
+        {wishes.length > 0 && (
+          <>
+            <Text style={[styles.sectionTitle, { marginTop: Spacing.xl }]}>{cfg.memoryWallTitle || 'Memory Wall'}</Text>
+            {wishes.map((w) => (
+              <View key={w.id} style={[styles.wishItem, { borderLeftColor: accent }]}>
+                <View style={styles.wishHead}>
+                  <Text style={styles.wishName}>{w.name}</Text>
+                  {isAdmin && (
+                    <Pressable onPress={() => remove(w.id)} hitSlop={10} testID={`wish-delete-${w.id}`}>
+                      <Feather name="trash-2" size={14} color={Colors.error} />
+                    </Pressable>
+                  )}
+                </View>
+                <Text style={styles.wishMessage}>{w.message}</Text>
+              </View>
+            ))}
+          </>
+        )}
+      </View>
+    </KeyboardAvoidingView>
+  );
+}
+
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: Colors.surface },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: Spacing.xl },
   errorText: { color: Colors.error, fontFamily: Fonts.text },
   backFloat: { position: 'absolute', top: 56, left: Spacing.lg, zIndex: 10, padding: Spacing.sm },
   // Template badge
-  tmplBadge: { flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start', gap: 6, paddingHorizontal: Spacing.md, paddingVertical: 6, borderRadius: Radius.pill, borderWidth: 1, marginTop: Spacing.lg, marginLeft: Spacing.lg },
+  tmplBadge: { flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start', gap: 6, paddingHorizontal: Spacing.md, paddingVertical: 6, borderRadius: Radius.pill, borderWidth: 1 },
+  topRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: Spacing.lg, marginTop: Spacing.lg },
+  editBtn: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: Spacing.md, paddingVertical: 6, borderRadius: Radius.pill, borderWidth: 1, backgroundColor: Colors.surface },
+  editText: { fontFamily: Fonts.textMedium, fontSize: FontSize.xs, letterSpacing: 0.5 },
+  // Milestones
+  milestone: { flexDirection: 'row', gap: Spacing.md, marginTop: Spacing.md },
+  milestoneImg: { width: 72, height: 72, borderRadius: Radius.md, backgroundColor: Colors.surfaceSecondary },
+  milestoneTitle: { fontFamily: Fonts.display, fontSize: FontSize.lg, color: Colors.onSurface },
+  milestoneSubtitle: { fontFamily: Fonts.text, fontSize: FontSize.xs, letterSpacing: 1.5, marginTop: 2 },
+  // Wishes
+  wishCard: { borderWidth: 1, borderRadius: Radius.lg, padding: Spacing.md, marginTop: Spacing.md, backgroundColor: Colors.surface, gap: Spacing.sm },
+  wishInput: { padding: Spacing.md, borderRadius: Radius.md, borderWidth: 1, borderColor: Colors.border, fontFamily: Fonts.text, color: Colors.onSurface, fontSize: FontSize.base },
+  wishBtn: { paddingVertical: Spacing.md, borderRadius: Radius.md, alignItems: 'center' },
+  wishBtnText: { color: '#fff', fontFamily: Fonts.textMedium, fontSize: FontSize.base, letterSpacing: 0.3 },
+  wishItem: { borderLeftWidth: 3, paddingLeft: Spacing.md, paddingVertical: Spacing.sm, marginTop: Spacing.md, gap: 4 },
+  wishHead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  wishName: { fontFamily: Fonts.textMedium, color: Colors.onSurface, fontSize: FontSize.base },
+  wishMessage: { fontFamily: Fonts.text, color: Colors.onSurfaceSecondary, fontSize: FontSize.base, lineHeight: 22 },
   tmplDot: { width: 8, height: 8, borderRadius: 4 },
   tmplLabel: { fontFamily: Fonts.textMedium, fontSize: 10, letterSpacing: 1.5 },
   // Hero (image)
