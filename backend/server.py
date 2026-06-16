@@ -98,6 +98,8 @@ class OccasionCreate(BaseModel):
     cover_image_url: Optional[str] = None
     dedicated_page_url: Optional[str] = None
     visibility: Optional[str] = 'public'
+    template_key: Optional[str] = 'classic-story'
+    template_config: Optional[Dict[str, Any]] = None
 
 
 class OccasionPatch(BaseModel):
@@ -105,6 +107,8 @@ class OccasionPatch(BaseModel):
     title: Optional[str] = None
     description: Optional[str] = None
     cover_image_url: Optional[str] = None
+    template_key: Optional[str] = None
+    template_config: Optional[Dict[str, Any]] = None
 
 
 class CategoryCreate(BaseModel):
@@ -326,8 +330,8 @@ async def create_occasion(body: OccasionCreate, _admin=Depends(require_admin)):
             'cover_image_url': body.cover_image_url,
             'dedicated_page_url': body.dedicated_page_url,
             'visibility': body.visibility or 'public',
-            'template_key': 'classic-story',
-            'template_config': {},
+            'template_key': body.template_key or 'classic-story',
+            'template_config': body.template_config or {},
         }
         res = supabase.table('occasions').insert(row).execute()
         return (res.data or [row])[0]

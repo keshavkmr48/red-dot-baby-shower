@@ -8,6 +8,7 @@ import { Feather } from '@expo/vector-icons';
 
 import { Colors, Fonts, FontSize, Radius, Spacing } from '@/src/theme';
 import { Album, Memories, Occasion, TimelineGroup } from '@/src/api/client';
+import AdminFab from '@/src/components/admin-fab';
 
 const FALLBACK_IMG = 'https://images.unsplash.com/photo-1557446772-0985ac892643?crop=entropy&cs=srgb&fm=jpg&w=900&q=80';
 
@@ -204,6 +205,7 @@ export default function TimelineScreen() {
           }}
         />
       )}
+      <AdminFab />
     </SafeAreaView>
   );
 }

@@ -34,6 +34,8 @@ export type Occasion = {
   cover_image_url: string | null;
   dedicated_page_url: string | null;
   visibility?: 'draft' | 'public' | 'hidden';
+  template_key?: string | null;
+  template_config?: Record<string, any> | null;
 };
 
 export type Album = {

@@ -7,6 +7,7 @@ import { router } from 'expo-router';
 import { Colors, Fonts, FontSize, Radius, Spacing } from '@/src/theme';
 import ChipRow from '@/src/components/chip-row';
 import { Category, Memories, Occasion } from '@/src/api/client';
+import AdminFab from '@/src/components/admin-fab';
 
 const FALLBACK_IMG = 'https://images.unsplash.com/photo-1584277899644-95e4e1273719?crop=entropy&cs=srgb&fm=jpg&w=900&q=80';
 
@@ -101,6 +102,7 @@ export default function OccasionsScreen() {
           )}
         />
       )}
+      <AdminFab />
     </SafeAreaView>
   );
 }
